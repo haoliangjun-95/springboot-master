@@ -1,0 +1,7 @@
+server:
+  port: 8001
+  address: 0.0.0.0
+
+test:
+  username: ${RABBITMQ_USERNAME:test}
+  password: ${RABBITMQ_PASSWORD:123456}
