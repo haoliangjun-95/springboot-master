@@ -2,7 +2,6 @@ server:
   port: 8080
 spring:
   redis:
-    #redis·şÎñÆ÷µÄip
     host: 127.0.0.1
     port: 6379
     jedis:

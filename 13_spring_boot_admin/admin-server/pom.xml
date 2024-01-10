@@ -4,11 +4,11 @@
     <modelVersion>4.0.0</modelVersion>
     <parent>
         <groupId>com.ljm.boot</groupId>
-        <artifactId>admin</artifactId>
+        <artifactId>admin-server</artifactId>
         <version>0.0.1-SNAPSHOT</version>
     </parent>
     <groupId>com.ljm.boot.admin</groupId>
-    <artifactId>monitor</artifactId>
+    <artifactId>admin-server</artifactId>
     <version>0.0.1-SNAPSHOT</version>
     <name>monitor</name>
     <description>监控服务</description>

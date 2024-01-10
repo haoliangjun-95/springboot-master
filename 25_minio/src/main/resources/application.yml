@@ -1,15 +1,15 @@
 server:
   port: 8025
 minio:
-  #minio²¿ÊğµÄ»úÆ÷ipµØÖ·
+  #minioéƒ¨ç½²çš„æœºå™¨ipåœ°å€
   endpoint: 192.168.94.128
-  #minioÊ¹ÓÃµÄ¶Ë¿Ú
+  #minioä½¿ç”¨çš„ç«¯å£
   port: 9000
-  #Î¨Ò»±êÊ¶µÄÕË»§
+  #å”¯ä¸€æ ‡è¯†çš„è´¦æˆ·
   accessKey: minioadmin
-  #ÕË»§µÄÃÜÂë
+  #è´¦æˆ·çš„å¯†ç 
   secretKey: minioadmin
-  #ÊÇ·ñÊ¹ÓÃhttps
+  #æ˜¯å¦ä½¿ç”¨https
   secure: false
-  #²âÊÔÊ¹ÓÃµÄÍ°Ãû³Æ
+  #æµ‹è¯•ä½¿ç”¨çš„æ¡¶åç§°
   defaultBucketName: test

@@ -1,6 +1,5 @@
 package com.ljm.boot.thymeleaf.util;
 
-import java.io.UnsupportedEncodingException;
 import java.util.Random;
 
 /**

@@ -9,7 +9,7 @@
         <relativePath/> <!-- lookup parent from repository -->
     </parent>
     <groupId>com.ljm.boot</groupId>
-    <artifactId>guava</artifactId>
+    <artifactId>api-limit</artifactId>
     <version>0.0.1-SNAPSHOT</version>
     <name>guava</name>
     <description>根据令牌桶算法对接口限流</description>

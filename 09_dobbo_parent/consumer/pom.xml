@@ -8,9 +8,9 @@
         <version>0.0.1-SNAPSHOT</version>
     </parent>
     <groupId>com.ljm.dobbo</groupId>
-    <artifactId>client</artifactId>
+    <artifactId>consumer</artifactId>
     <version>0.0.1-SNAPSHOT</version>
-    <name>client</name>
+    <name>consumer</name>
     <description>Demo project for Spring Boot</description>
 
     <properties>

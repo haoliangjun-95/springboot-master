@@ -8,10 +8,11 @@
         <version>2.3.0.RELEASE</version>
         <relativePath/>
     </parent>
+    <packaging>pom</packaging>
     <modelVersion>4.0.0</modelVersion>
 
     <groupId>com.ljm.boot</groupId>
-    <artifactId>admin</artifactId>
+    <artifactId>admin-server</artifactId>
     <version>0.0.1-SNAPSHOT</version>
     <name>admin</name>
     <modules>

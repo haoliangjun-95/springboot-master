@@ -1,6 +1,5 @@
 package com.ljm.boot.helloword.controller;
 
-import org.springframework.beans.factory.annotation.Value;
 import org.springframework.web.bind.annotation.*;
 
 /**
@@ -8,12 +7,6 @@ import org.springframework.web.bind.annotation.*;
  */
 @RestController
 public class HelloWordController {
-
-    @Value("${test.username}")
-    private String username;
-
-    @Value("${test.password}")
-    private String password;
 
     /**
      * @GetMapping注解等值于servlet里的doGet方法,只处理get请求
@@ -33,8 +26,4 @@ public class HelloWordController {
         return "Hello springboot  post method";
     }
 
-    @GetMapping("/env")
-    public String dev(){
-        return username+"-"+password;
-    }
 }
