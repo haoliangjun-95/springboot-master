@@ -45,6 +45,7 @@
         <module>32_repeatsubmit</module>
         <module>33_i18n</module>
         <module>34_retry</module>
+        <module>35_kafka</module>
     </modules>
 
 </project>

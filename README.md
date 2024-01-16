@@ -45,3 +45,4 @@ Spring Boot | 2.3.0.RELEASE
 32_repeatsubmit| 基于注解+redis实现表单防重复提交 | [点我跳转](https://blog.csdn.net/ming19951224/article/details/128410984) 
 33_i18n | 优雅集成i18n实现国际化信息返回 | [点我跳转](https://blog.csdn.net/ming19951224/article/details/132183237) 
 34_retry | 使用Spring Retry完成任务的重试 | [点我跳转](https://blog.csdn.net/ming19951224/article/details/135373329) 
+35_kafka | kafka环境搭建和在收发消息 | [点我跳转](https://blog.csdn.net/ming19951224/article/details/135634610) 
