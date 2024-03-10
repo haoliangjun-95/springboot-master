@@ -8,7 +8,6 @@
 JKD |1.8
 Spring Boot | 2.3.0.RELEASE
 
-
 项目 | 描述 
 ---- | --- 
 01_helloword| [springboot入门项目,实现了简单的web服务功能](https://blog.csdn.net/ming19951224/article/details/106159309)
@@ -46,3 +45,4 @@ Spring Boot | 2.3.0.RELEASE
 33_i18n | [优雅集成i18n实现国际化信息返回](https://blog.csdn.net/ming19951224/article/details/132183237) 
 34_retry | [使用Spring Retry完成任务的重试](https://blog.csdn.net/ming19951224/article/details/135373329) 
 35_kafka | [kafka环境搭建和在收发消息](https://blog.csdn.net/ming19951224/article/details/135634610) 
+36_tess4j | [36.整合Tess4J搭建提供图片文字识别的Web服务](https://blog.csdn.net/ming19951224/article/details/136611148) 

@@ -1,0 +1,6 @@
+server:
+  port: 8036
+
+#ocr引擎存放路径
+tess4j:
+  datapath: D:/traineddata
