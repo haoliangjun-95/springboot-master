@@ -1,4 +1,4 @@
-package com.ljm.boot.grpc.server;
+package com.ljm.boot.dobbo.provider;
 
 import com.ljm.boot.dobbo.pojo.User;
 

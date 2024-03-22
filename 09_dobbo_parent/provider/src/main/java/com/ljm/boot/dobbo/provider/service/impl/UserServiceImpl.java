@@ -1,8 +1,8 @@
-package com.ljm.boot.grpc.server.service.impl;
+package com.ljm.boot.dobbo.provider.service.impl;
 
 import com.alibaba.dubbo.config.annotation.Service;
 import com.ljm.boot.dobbo.pojo.User;
-import com.ljm.boot.grpc.server.UserService;
+import com.ljm.boot.dobbo.provider.UserService;
 import org.springframework.stereotype.Component;
 
 import java.util.ArrayList;
