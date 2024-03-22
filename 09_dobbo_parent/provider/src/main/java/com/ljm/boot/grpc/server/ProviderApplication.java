@@ -1,4 +1,4 @@
-package com.ljm.boot.dobbo.provider;
+package com.ljm.boot.grpc.server;
 
 import com.alibaba.dubbo.config.spring.context.annotation.EnableDubbo;
 import org.springframework.boot.SpringApplication;

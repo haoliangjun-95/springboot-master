@@ -47,6 +47,7 @@
         <module>34_retry</module>
         <module>35_kafka</module>
         <module>36_tess4j</module>
+        <module>37_grpc</module>
     </modules>
 
 </project>
