@@ -3,7 +3,7 @@ package com.ljm.boot.redisson.aspect;
 import com.alibaba.fastjson.JSONObject;
 import com.ljm.boot.redisson.annotation.RepeatSubmit;
 import com.ljm.boot.redisson.util.MD5Util;
-import com.ljm.boot.redisson.util.RedisUtils;
+import com.ljm.boot.redisson.util.RedisScriptUtil;
 import lombok.extern.slf4j.Slf4j;
 import org.aspectj.lang.JoinPoint;
 import org.aspectj.lang.ProceedingJoinPoint;
@@ -20,7 +20,6 @@ import org.springframework.web.multipart.MultipartFile;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 import java.lang.reflect.Method;
-import java.time.Duration;
 import java.util.Collection;
 import java.util.Map;
 
@@ -42,10 +41,7 @@ public class RepeatSubmitAspect {
         //获取到方法的注解对象
         RepeatSubmit repeatSubmit = method.getAnnotation(RepeatSubmit.class);
 
-        long interval = 1000;
-        if (repeatSubmit.interval() > 0) {
-            interval = repeatSubmit.timeUnit().toMillis(repeatSubmit.interval());
-        }
+        long interval = repeatSubmit.interval() > 0 ? repeatSubmit.interval() : 1;
 
         ServletRequestAttributes attributes = (ServletRequestAttributes) RequestContextHolder.getRequestAttributes();
         HttpServletRequest request = attributes.getRequest();
@@ -57,29 +53,15 @@ public class RepeatSubmitAspect {
         // 用户的唯一标识
         String token = request.getHeader("token");
         // 唯一标识（url +  token  + params）
-        String submitKey = MD5Util.toMD5(url + "_" + token + ":" + params);
+        String submitKey = MD5Util.toMD5(url + token + params);
 
-        boolean flag = false;
-
-        //判断缓存中是否有此key
-        if (RedisUtils.hasKey(submitKey)) {
-            log.info("key={},interval={},重复提交", submitKey, interval);
-        } else {
-            //如果没有表示不是重复提交并设置key存活的缓存时间
-            RedisUtils.setCacheObject(submitKey, "", Duration.ofMillis(interval));
-            flag = true;
-            System.out.println("非重复提交");
-        }
-
-        if (flag) {
+        if (RedisScriptUtil.isAllowed(submitKey, interval)) {
             Object result = null;
             try {
                 result = proceedingJoinPoint.proceed();
             } catch (Throwable e) {
                 /*异常通知方法*/
                 log.error("异常通知方法>目标方法名{},异常为：{}", method.getName(), e);
-            } finally {
-                RedisUtils.deleteObject(submitKey);
             }
             return result;
         } else {
@@ -144,7 +126,7 @@ public class RepeatSubmitAspect {
             }
         }
         return o instanceof MultipartFile || o instanceof HttpServletRequest || o instanceof HttpServletResponse
-                || o instanceof BindingResult;
+            || o instanceof BindingResult;
     }
 
 }

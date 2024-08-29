@@ -7,7 +7,6 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.atomic.AtomicInteger;
 
-
 public class TestRepeatSubmit {
 
     public static void main(String[] args) throws Exception {
@@ -21,8 +20,8 @@ public class TestRepeatSubmit {
             int finalI = i;
             fixedThreadPool.submit(() -> {
                 RestTemplate restTemplate = new RestTemplate();
-                String str = restTemplate.getForObject("http://localhost:8032/test/"+ finalI, String.class);
-                //String str = restTemplate.getForObject("http://localhost:8032/test/1", String.class);
+                //String str = restTemplate.getForObject("http://localhost:8032/test/"+ finalI, String.class); //不同参数都可以提交成功
+                String str = restTemplate.getForObject("http://localhost:8032/test/1", String.class); //相同参数会被限流
                 if ("success".equals(str)) {
                     successCount.incrementAndGet();
                 }
@@ -36,7 +35,6 @@ public class TestRepeatSubmit {
         downLatch.await();
         fixedThreadPool.shutdown();
         System.out.println("总共有" + successCount.get() + "个线程请求成功!");
-
     }
 
 }

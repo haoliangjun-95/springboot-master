@@ -1,7 +1,6 @@
 package com.ljm.boot.redisson.annotation;
 
 import java.lang.annotation.*;
-import java.util.concurrent.TimeUnit;
 
 /**
  * @author Dominick Li
@@ -12,14 +11,10 @@ import java.util.concurrent.TimeUnit;
 @Documented
 public @interface RepeatSubmit {
 
-    /**
-     * 时间单位,默认为秒
-     */
-    TimeUnit timeUnit() default TimeUnit.SECONDS;
 
     /**
-     * 间隔时间,默认为3秒
+     * 间隔时间（单位:秒)
      */
-    int interval() default 3;
+    int interval() default 1;
 
 }
