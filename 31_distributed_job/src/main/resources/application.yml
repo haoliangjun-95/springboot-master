@@ -1,5 +1,5 @@
 server:
-  port: 8032
+  port: 8031
 spring:
   profiles:
     #redis=分布式锁实现, xxlJob=使用分布式任务调度平台实现

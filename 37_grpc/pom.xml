@@ -6,7 +6,7 @@
     <parent>
         <groupId>org.springframework.boot</groupId>
         <artifactId>spring-boot-starter-parent</artifactId>
-        <version>2.3.0.RELEASE</version>
+        <version>2.7.18</version>
         <relativePath/>
     </parent>
     <groupId>com.ljm.boot.grpc</groupId>
@@ -24,10 +24,10 @@
         <java.version>1.8</java.version>
 
         <!-- grpc依赖-->
-        <grpc.version>1.53.0</grpc.version>
-        <grpc.spring.boot.version>2.14.0.RELEASE</grpc.spring.boot.version>
-        <protoc.version>3.22.0</protoc.version>
-        <protobuf.java.version>3.21.7</protobuf.java.version>
+        <grpc.version>1.54.0</grpc.version>
+        <grpc.spring.boot.version>2.15.0.RELEASE</grpc.spring.boot.version>
+        <protoc.version>3.22.3</protoc.version>
+        <protobuf.java.version>3.22.3</protobuf.java.version>
 
         <!--grpc编译插件-->
         <protobuf.plugin.version>0.6.1</protobuf.plugin.version>

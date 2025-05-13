@@ -7,13 +7,15 @@ spring:
     username: root
     password: 123456
     #项目启动执行sql脚本
-    schema: classpath:sql/init.sql
-    sql-script-encoding: utf-8
-    platform: mysql
-    initialization-mode: always
   freemarker:
     #关闭模板缓存，方便测试
     cache: false
+  sql:
+    init:
+      schema-locations: classpath:sql/init.sql
+      encoding: utf-8
+      platform: mysql
+      mode: always
 
 # mybatis-plus相关配置
 mybatis-plus:

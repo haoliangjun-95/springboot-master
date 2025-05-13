@@ -46,7 +46,7 @@ public class KafkaConfig {
             }
 
             @Override
-            public void onError(ProducerRecord<String, Object> producerRecord, Exception exception) {
+            public void onError(ProducerRecord<String, Object> producerRecord, RecordMetadata recordMetadata, Exception exception) {
                 //当消息发送失败可以拿到消息存在缓存或数据中 定时重试发送
                 log.error("send fail , error:{}", exception.getMessage());
             }

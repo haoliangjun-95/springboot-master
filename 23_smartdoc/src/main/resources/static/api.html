@@ -6,7 +6,7 @@
     <meta name="generator" content="smart-doc">
     <title>测试项目RESTful文档</title>
     <link rel="stylesheet" href="font.css">
-    <link rel="stylesheet" href="AllInOne.css?v=1634536749411"/>
+    <link rel="stylesheet" href="AllInOne.css?v=1747042043513"/>
     
     <style>.literalblock pre, .listingblock pre:not(.highlight), .listingblock pre[class="highlight"], .listingblock pre[class^="highlight "], .listingblock pre.CodeRay, .listingblock pre.prettyprint {
         background: #f7f7f8;
@@ -24,7 +24,7 @@
         <div id="book-search-input"><input id="search" type="text" placeholder="Type to search"></div>
         <div id="toctitle"><span>API Reference</span></div>
         <ul id="accordion" class="sectlevel1">
-            <li class="open"><a class="dd" href="api.html#header">1.&nbsp;用户类</a>
+            <li class="open"><a class="dd" href="api.html#header">1.&nbsp;用户管理</a>
                 <ul class="sectlevel2" style="display: block">
                     <li><a
                             href="api.html#_1_1_获取所有用户信息">1.1.&nbsp;获取所有用户信息</a>
@@ -51,7 +51,7 @@
     </div>
 </div>
 <div id="content">
-    <div class="sect1"><h2 id="_用户类"><a class="anchor" href="#_用户类"></a><a class="link" href="#_用户类">1.&nbsp;用户类</a>
+    <div class="sect1"><h2 id="_用户管理"><a class="anchor" href="#_用户管理"></a><a class="link" href="#_用户管理">1.&nbsp;用户管理</a>
     </h2>
         <div class="sectionbody">
             <div class="sect2"><h3 id="_1_1_获取所有用户信息">
@@ -176,17 +176,17 @@
                 <div class="listingblock">
                     <div class="content">
                         <pre><code class="json">{
-  "code": 258,
-  "msg": "zf6uft",
+  "code": 8,
+  "msg": "455qun",
   "data": [
     {
-      "username": "jamison.schmeler",
-      "password": "cmy7l9",
-      "age": 11,
-      "createDate": "2021-10-18"
+      "username": "january.mitchell",
+      "password": "nspdwb",
+      "age": 3,
+      "createDate": "2025-05-12"
     }
   ],
-  "timestamp": "2021-10-18 13:59:10"
+  "timestamp": "2025-05-12 17:27:24"
 }</code></pre>
                     </div>
                 </div>
@@ -261,7 +261,7 @@
                 <div class="paragraph"><p><strong>Request-example:</strong></p></div>
                 <div class="listingblock">
                     <div class="content">
-                        <pre><code class="bash">curl -X GET -H 'token' -i http://localhost:8023/user/87</code></pre>
+                        <pre><code class="bash">curl -X GET -H 'token' -i http://localhost:8023/user/104</code></pre>
                     </div>
                 </div>
                 <div class="paragraph"><p><strong>Response-fields:</strong></p></div>
@@ -342,15 +342,15 @@
                 <div class="listingblock">
                     <div class="content">
                         <pre><code class="json">{
-  "code": 639,
-  "msg": "qlx73e",
+  "code": 398,
+  "msg": "dpmq52",
   "data": {
-    "username": "jamison.schmeler",
-    "password": "8lg8ls",
-    "age": 11,
-    "createDate": "2021-10-18"
+    "username": "january.mitchell",
+    "password": "fh34x1",
+    "age": 3,
+    "createDate": "2025-05-12"
   },
-  "timestamp": "2021-10-18 13:59:10"
+  "timestamp": "2025-05-12 17:27:24"
 }</code></pre>
                     </div>
                 </div>
@@ -433,7 +433,7 @@
                 <div class="paragraph"><p><strong>Request-example:</strong></p></div>
                 <div class="listingblock">
                     <div class="content">
-                        <pre><code class="bash">curl -X POST -H 'token' -i http://localhost:8023/user/login --data 'username=jamison.schmeler&password=ti7vmg'</code></pre>
+                        <pre><code class="bash">curl -X POST -H 'token' -i http://localhost:8023/user/login --data 'username=january.mitchell&password=1byaks'</code></pre>
                     </div>
                 </div>
                 <div class="paragraph"><p><strong>Response-fields:</strong></p></div>
@@ -486,12 +486,12 @@
                 <div class="listingblock">
                     <div class="content">
                         <pre><code class="json">{
-  "code": 205,
-  "msg": "qq12er",
+  "code": 142,
+  "msg": "q0568r",
   "data": {
     "waring": "You may have used non-display generics."
   },
-  "timestamp": "2021-10-18 13:59:10"
+  "timestamp": "2025-05-12 17:27:24"
 }</code></pre>
                     </div>
                 </div>
@@ -583,9 +583,9 @@
                 <div class="listingblock">
                     <div class="content">
                         <pre><code class="bash">curl -X POST -H 'Content-Type: application/json; charset=utf-8' -H 'token' -i http://localhost:8023/user/ --data '{
-  "username": "jamison.schmeler",
-  "password": "g7st8k",
-  "age": 11
+  "username": "january.mitchell",
+  "password": "d15hvs",
+  "age": 3
 }'</code></pre>
                     </div>
                 </div>
@@ -639,12 +639,12 @@
                 <div class="listingblock">
                     <div class="content">
                         <pre><code class="json">{
-  "code": 972,
-  "msg": "ouebro",
+  "code": 684,
+  "msg": "xza9f7",
   "data": {
     "waring": "You may have used non-display generics."
   },
-  "timestamp": "2021-10-18 13:59:10"
+  "timestamp": "2025-05-12 17:27:24"
 }</code></pre>
                     </div>
                 </div>
@@ -719,7 +719,7 @@
                 <div class="paragraph"><p><strong>Request-example:</strong></p></div>
                 <div class="listingblock">
                     <div class="content">
-                        <pre><code class="bash">curl -X DELETE -H 'token' -i http://localhost:8023/user/87</code></pre>
+                        <pre><code class="bash">curl -X DELETE -H 'token' -i http://localhost:8023/user/104</code></pre>
                     </div>
                 </div>
                 <div class="paragraph"><p><strong>Response-fields:</strong></p></div>
@@ -772,24 +772,24 @@
                 <div class="listingblock">
                     <div class="content">
                         <pre><code class="json">{
-  "code": 955,
-  "msg": "mfn7bi",
+  "code": 983,
+  "msg": "7n6h73",
   "data": {
     "waring": "You may have used non-display generics."
   },
-  "timestamp": "2021-10-18 13:59:10"
+  "timestamp": "2025-05-12 17:27:24"
 }</code></pre>
                     </div>
                 </div>
             </div>
         </div>
     </div>
-    <footer class="page-footer"><span class="copyright">Generated by smart-doc at 2021-10-18 13:59:09</span><span
+    <footer class="page-footer"><span class="copyright">Generated by smart-doc at 2025-05-12 17:27:23</span><span
             class="footer-modification">Suggestions,contact,support and error reporting on<a
             href="https://gitee.com/smart-doc-team/smart-doc" target="_blank">&nbsp;Gitee</a>&nbsp;or<a
             href="https://github.com/smart-doc-group/smart-doc.git" target="_blank">&nbsp;Github</a></span></footer>
 </div>
-<script src="search.js?v=1634536749411"></script>
+<script src="search.js?v=1747042043513"></script>
 <script>
     $(function () {
         const Accordion = function (el, multiple) {

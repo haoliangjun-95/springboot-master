@@ -1,7 +1,8 @@
 spring:
   application:
     name: jwt-security
-
+  main:
+   allow-circular-references: true
 server:
   port: 8016
 

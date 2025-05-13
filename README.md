@@ -6,7 +6,7 @@
 环境 | 版本
 ---- | ----
 JKD |1.8
-Spring Boot | 2.3.0.RELEASE
+Spring Boot | 2.7.18
 
 项目 | 描述 
 ---- | --- 

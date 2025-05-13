@@ -4,12 +4,14 @@ import com.sun.istack.NotNull;
 import lombok.Data;
 import javax.persistence.*;
 import java.util.List;
+import lombok.NoArgsConstructor;
 
 @Entity
 @Table(name = "sys_user",indexes = {
         @Index(name = "address_age",  columnList = "address,age")
 })
 @Data
+@NoArgsConstructor
 public class User  extends  BaseModel{
 
     @Column(name = "username", unique = true, nullable = false,updatable = false,length = 36)
@@ -58,4 +60,5 @@ public class User  extends  BaseModel{
             name = "user_role", joinColumns = {@JoinColumn(name = "userId")},
             inverseJoinColumns = {@JoinColumn(name = "roleId")})
     private List<Role> roles;
+
 }
