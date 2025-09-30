@@ -8,5 +8,5 @@ create database orderdetails;
 use orderdetails;
 create table orderdetails(
 id int,
-ordcerId  varchar(40)
+orderId  varchar(40)
 );

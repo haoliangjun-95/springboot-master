@@ -1,14 +1,12 @@
 server:
-  port: 8080
+  port: 8005
 spring:
   datasource:
     driver-class-name: com.mysql.cj.jdbc.Driver
-    url: jdbc:mysql://localhost:3306/databaselook?createDatabaseIfNotExist=true&useSSL=false&serverTimezone=GMT%2b8&characterEncoding=utf8&connectTimeout=1000&socketTimeout=3000&autoReconnect=true
+    url: jdbc:mysql://localhost:3306/databaselook?createDatabaseIfNotExist=true&useSSL=false&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true&nullCatalogMeansCurrent=true
     username: root
     password: 123456
     type: com.zaxxer.hikari.HikariDataSource
-    #initialization-mode: always
-    #data: classpath:data.sql
     hikari:
       pool-name: MyHikariCP
       minimum-idle: 10
@@ -26,5 +24,5 @@ spring:
       ddl-auto: update
     properties:
       hibernate:
-        dialect: org.hibernate.dialect.MySQL5InnoDBDialect
+        dialect: org.hibernate.dialect.MySQL8Dialect
         enable_lazy_load_no_trans: true

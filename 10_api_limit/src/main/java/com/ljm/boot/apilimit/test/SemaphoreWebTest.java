@@ -23,7 +23,7 @@ public class SemaphoreWebTest {
         for (int i = 0; i < threadSize; i++) {
             fixedThreadPool.submit(()->{
                 RestTemplate restTemplate=new RestTemplate();
-                String str= restTemplate.getForObject("http://localhost:8010/SemaphoreLimit",String.class);
+                String str= restTemplate.getForObject("http://localhost:8010/semaphoreLimit",String.class);
                 if("success".equals(str)){
                     successCount.incrementAndGet();
                 }

@@ -29,7 +29,7 @@ public class UserController {
     @Autowired
     UserRepository userRepository;
 
-    @GetMapping("/login")
+    @GetMapping({"/","/login"})
     public String login() {
         return "login";
     }

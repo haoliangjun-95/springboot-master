@@ -33,9 +33,9 @@ public class UserServiceApi extends UserServiceApiGrpc.UserServiceApiImplBase {
             rBuilder.setCode(200);
             rBuilder.setMessage("登录成功!");
             builder.setData(UserInfo.newBuilder()
-                    .setToken(UUID.randomUUID().toString())
-                    .setId(1)
-                    .build());
+                .setToken(UUID.randomUUID().toString())
+                .setId(1)
+                .build());
         }
         builder.setResult(rBuilder);
         responseObserver.onNext(builder.build());
@@ -43,15 +43,15 @@ public class UserServiceApi extends UserServiceApiGrpc.UserServiceApiImplBase {
     }
 
     List<RUser> userInfoList = Arrays.asList(
-            RUser.newBuilder()
-                    .setId(1).setUsername("admin").setPassword("123456").setEmail("admin@qq.com").setAge(18)
-                    .build(),
-            RUser.newBuilder()
-                    .setId(2).setUsername("test").setPassword("123456").setEmail("test@qq.com").setAge(28)
-                    .build(),
-            RUser.newBuilder()
-                    .setId(3).setUsername("test2").setPassword("123456").setEmail("test@qq.com").setAge(28)
-                    .build()
+        RUser.newBuilder()
+            .setId(1).setUsername("admin").setPassword("123456").setEmail("admin@qq.com").setAge(18)
+            .build(),
+        RUser.newBuilder()
+            .setId(2).setUsername("test").setPassword("123456").setEmail("test@qq.com").setAge(28)
+            .build(),
+        RUser.newBuilder()
+            .setId(3).setUsername("test2").setPassword("123456").setEmail("test@qq.com").setAge(28)
+            .build()
     );
 
     @Override
@@ -84,8 +84,8 @@ public class UserServiceApi extends UserServiceApiGrpc.UserServiceApiImplBase {
 
         //设置分页信息
         builder.setPage(PageResult.newBuilder()
-                .setTotalElements(total)
-                .setTotalPages(pages));
+            .setTotalElements(total)
+            .setTotalPages(pages));
 
         responseObserver.onNext(builder.build());
         responseObserver.onCompleted();

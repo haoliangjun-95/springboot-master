@@ -32,8 +32,8 @@ class RocketmqApplicationTests {
 
     @Test
     void contextLoads() {
-        //testBaseMethod();
-        testTransactionMethod();
+        testBaseMethod();
+        //testTransactionMethod();
     }
 
     /**

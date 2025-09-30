@@ -1,6 +1,6 @@
 rocketmq:
   #namesrv地址
-  name-server: 127.0.0.1:9876
+  name-server: 192.168.2.100:9876
   producer:
     #消息生产者组名
     group: test-group

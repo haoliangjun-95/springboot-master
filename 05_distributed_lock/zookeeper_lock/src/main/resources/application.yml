@@ -1,6 +1,6 @@
 server:
-  port: 8080
+  port: 8005
 
 zk:
-  url: 192.168.0.105:2181   #zookeeper服务器ip
+  url: 192.168.2.100:2181   #zookeeper服务器ip
   serviceName: /service

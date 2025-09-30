@@ -44,6 +44,7 @@ public class RedisRateLimitTest {
             });
         }
         downLatch.await();
+        executorService.shutdown();
         System.out.println(successCount.get());
     }
 }

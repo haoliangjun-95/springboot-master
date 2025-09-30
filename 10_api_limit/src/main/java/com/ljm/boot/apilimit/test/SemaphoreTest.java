@@ -1,5 +1,6 @@
 package com.ljm.boot.apilimit.test;
 
+import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.Semaphore;
@@ -13,10 +14,11 @@ public class SemaphoreTest {
 
     private final static Semaphore permit = new Semaphore(5);
 
-    public static void main(String[] args) {
+    public static void main(String[] args) throws Exception {
         //设置线程池最大执行20个线程并发执行任务
         int threadSize = 20;
         ExecutorService fixedThreadPool = Executors.newFixedThreadPool(threadSize);
+        CountDownLatch downLatch = new CountDownLatch(threadSize);
         for (int i = 0; i < threadSize; i++) {
             fixedThreadPool.submit(() -> {
                 try {
@@ -25,6 +27,7 @@ public class SemaphoreTest {
                     Thread.sleep(1L);
                     //业务逻辑处理
                     System.out.println("处理任务的线程是" + Thread.currentThread().getId() + ",当前时间是" + System.currentTimeMillis());
+                    downLatch.countDown();
                 } catch (InterruptedException e) {
                     e.printStackTrace();
                 } finally {
@@ -33,6 +36,7 @@ public class SemaphoreTest {
                 }
             });
         }
-
+        downLatch.await();
+        fixedThreadPool.shutdown();
     }
 }

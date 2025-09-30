@@ -48,7 +48,7 @@ class SpringDatajpaApplicationTests {
     @Test
     void contextLoads() {
         //selectUserByPageable();
-        //saveAll();
+        saveAll();
         //addUser();
         //addUserRole();;
         //findUserById(1);

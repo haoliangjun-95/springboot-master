@@ -25,7 +25,7 @@ public class OrdersController {
             orders=new Orders();
             //订单表的主键应该使用雪花算法之类生成,雪花算法生成的id是有序的，这样索引查询起来会快很多,uuid是无序的,查询效率极低。。。。
             orders.setId(UUID.randomUUID().toString());
-            orders.setOrderName("订单_"+1);
+            orders.setOrderName("订单_"+i);
             ordersList.add(orders);
         }
         ordersRepository.saveAll(ordersList);
