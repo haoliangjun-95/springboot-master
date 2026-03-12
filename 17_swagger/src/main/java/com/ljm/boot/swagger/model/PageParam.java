@@ -1,21 +1,19 @@
 package com.ljm.boot.swagger.model;
 
-import io.swagger.annotations.ApiModel;
-import io.swagger.annotations.ApiModelProperty;
+import io.swagger.v3.oas.annotations.media.Schema;
 
 import java.util.HashMap;
 
-
-@ApiModel("分页查询条件封装类")
+@Schema(description = "分页查询条件封装类")
 public class PageParam {
 
-    @ApiModelProperty("当前页")
+    @Schema(description = "当前页")
     private Integer currentPage;
 
-    @ApiModelProperty("每页展示多少条数据")
+    @Schema(description = "每页展示多少条数据")
     private Integer pageSize;
 
-    @ApiModelProperty("查询条件")
+    @Schema(description = "查询条件")
     private HashMap<String,String> condition;
 
 

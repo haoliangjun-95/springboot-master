@@ -2,27 +2,26 @@ package com.ljm.boot.swagger.model;
 
 
 
-import io.swagger.annotations.ApiModel;
-import io.swagger.annotations.ApiModelProperty;
+import io.swagger.v3.oas.annotations.media.Schema;
 import org.springframework.http.HttpStatus;
 import org.springframework.util.StringUtils;
 
 import java.io.Serializable;
 
-@ApiModel("Http结果响应")
+@Schema(description = "Http结果响应")
 public class HttpResult<T> implements Serializable {
 
     private static String successMessage = "操作成功";
 
     private static String errorMessage = "操作失败";
 
-    @ApiModelProperty("响应码")
+    @Schema(description = "响应码")
     private int code;
 
-    @ApiModelProperty("响应数据")
+    @Schema(description = "响应数据")
     private T data;
 
-    @ApiModelProperty("响应消息")
+    @Schema(description = "响应消息")
     private String msg;
 
     public HttpResult(){ }

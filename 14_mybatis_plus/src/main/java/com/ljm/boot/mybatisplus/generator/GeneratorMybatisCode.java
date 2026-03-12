@@ -37,7 +37,6 @@ public class GeneratorMybatisCode {
                 .globalConfig(builder -> {
                     builder.author(AUTHOR) // 设置作者 baomidou 默认值:作者
                             //.enableSwagger() // 开启 swagger 模式 默认值:false
-                            .fileOverride() // 覆盖已生成文件 默认值:false
                             .disableOpenDir()//禁止打开输出目录 默认值:true
                             .commentDate("yyyy-MM-dd")// 注释日期
                             .dateType(DateType.ONLY_DATE)//定义生成的实体类中日期类型 DateType.ONLY_DATE 默认值: DateType.TIME_PACK

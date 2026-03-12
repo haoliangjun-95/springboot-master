@@ -3,10 +3,10 @@ package com.ljm.boot.jtaatomikos.service.impl;
 import com.ljm.boot.jtaatomikos.mapper.db1.OrderMapper;
 import com.ljm.boot.jtaatomikos.mapper.db2.OrderDetailMapper;
 import com.ljm.boot.jtaatomikos.service.OrderService;
+import jakarta.annotation.Resource;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import javax.annotation.Resource;
 import java.util.UUID;
 
 @Service

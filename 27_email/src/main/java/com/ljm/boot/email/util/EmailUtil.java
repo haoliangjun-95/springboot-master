@@ -1,16 +1,13 @@
 package com.ljm.boot.email.util;
 
 import com.ljm.boot.email.config.EmailConfig;
-import com.sun.mail.util.MailSSLSocketFactory;
+import jakarta.mail.internet.MimeMessage;
+import jakarta.mail.util.ByteArrayDataSource;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import org.springframework.core.io.InputStreamResource;
 import org.springframework.mail.javamail.JavaMailSenderImpl;
 import org.springframework.mail.javamail.MimeMessageHelper;
 import org.springframework.web.multipart.MultipartFile;
-
-import javax.mail.internet.MimeMessage;
-import javax.mail.util.ByteArrayDataSource;
 import java.io.File;
 import java.io.FileInputStream;
 import java.io.InputStream;
@@ -103,14 +100,9 @@ public class EmailUtil {
         Properties p = new Properties();
         p.setProperty("mail.smtp.auth", "true");
         if (emailConfig.isSsl()) {
-            //设置ssl认证信息
             p.setProperty("mail.transport.protocol", "smtp");
             p.put("mail.smtp.ssl.enable", "true");
-            //开启安全协议
-            MailSSLSocketFactory sf = null;
-            sf = new MailSSLSocketFactory();
-            sf.setTrustAllHosts(true);
-            p.put("mail.smtp.ssl.socketFactory", sf);
+            p.put("mail.smtp.ssl.trust", "*");
         }
         jms.setJavaMailProperties(p);
         //设置发送人心

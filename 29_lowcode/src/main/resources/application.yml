@@ -33,7 +33,7 @@ spring:
     properties:
       hibernate:
         jdbc:
-        dialect: org.hibernate.dialect.MySQL5InnoDBDialect
+        dialect: org.hibernate.dialect.MySQLDialect
         enable_lazy_load_no_trans: true
   jackson:
     serialization:

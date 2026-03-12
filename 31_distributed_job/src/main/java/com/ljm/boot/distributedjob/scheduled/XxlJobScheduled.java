@@ -1,7 +1,7 @@
 package com.ljm.boot.distributedjob.scheduled;
 
-import com.xxl.job.core.biz.model.ReturnT;
 import com.xxl.job.core.context.XxlJobContext;
+import com.xxl.job.core.context.XxlJobHelper;
 import com.xxl.job.core.handler.annotation.XxlJob;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
@@ -16,16 +16,18 @@ import org.springframework.context.annotation.Configuration;
 @ConditionalOnProperty(name = "spring.profiles.active", havingValue = "xxlJob")
 public class XxlJobScheduled {
     @XxlJob("xxlJobTask")
-    public ReturnT<String> xxlJobTask(String data) {
+    public void xxlJobTask() {
         XxlJobContext xxlJobContext = XxlJobContext.getXxlJobContext();
         String jobParam = xxlJobContext.getJobParam();
         try {
-            //模拟业务处理线程休眠10秒
+            //模拟业务处理线程休眠 10 秒
             Thread.sleep(10000L);
         }catch (Exception e){
             e.printStackTrace();
+            XxlJobHelper.handleFail(e.getMessage());
+            return;
         }
-        log.info("xxlJobTest定时任务执行成功,jobParam:{},data={}",jobParam,data);
-        return ReturnT.SUCCESS;
+        XxlJobHelper.log("xxlJobTest 定时任务执行成功，jobParam:{}", jobParam);
+        log.info("xxlJobTest 定时任务执行成功，jobParam:{}", jobParam);
     }
 }

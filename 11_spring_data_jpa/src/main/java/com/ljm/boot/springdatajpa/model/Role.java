@@ -1,8 +1,8 @@
 package com.ljm.boot.springdatajpa.model;
 
 import lombok.Data;
-import javax.persistence.Entity;
-import javax.persistence.Table;
+import jakarta.persistence.Entity;
+import jakarta.persistence.Table;
 
 /**
  * @author Dominick Li

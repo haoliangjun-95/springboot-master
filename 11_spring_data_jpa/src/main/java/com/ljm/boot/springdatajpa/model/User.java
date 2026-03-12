@@ -1,10 +1,10 @@
 package com.ljm.boot.springdatajpa.model;
 
-import com.sun.istack.NotNull;
 import lombok.Data;
-import javax.persistence.*;
+import jakarta.persistence.*;
 import java.util.List;
 import lombok.NoArgsConstructor;
+import jakarta.validation.constraints.NotNull;
 
 @Entity
 @Table(name = "sys_user",indexes = {

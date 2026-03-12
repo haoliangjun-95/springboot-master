@@ -6,7 +6,7 @@
     <parent>
         <groupId>org.springframework.boot</groupId>
         <artifactId>spring-boot-starter-parent</artifactId>
-        <version>2.7.18</version>
+        <version>3.2.0</version>
         <relativePath/>
     </parent>
     <groupId>com.ljm.dobbo</groupId>
@@ -19,18 +19,24 @@
         <module>common-api</module>
     </modules>
     <properties>
-        <java.version>1.8</java.version>
-        <springboot-dobbo.version>0.2.0</springboot-dobbo.version><!--springboot dubbo 版本号-->
+        <java.version>17</java.version>
+        <dubbo.version>3.3.6</dubbo.version>
         <common-api.version>1.0-SNAPSHOT</common-api.version>
     </properties>
     <!--统一管理版本号-->
     <dependencyManagement>
     <dependencies>
-        <!-- 引入spring-boot-starter以及dubbo和curator的依赖 -->
+        <!-- Apache Dubbo Spring Boot Starter -->
         <dependency>
-            <groupId>com.alibaba.boot</groupId>
+            <groupId>org.apache.dubbo</groupId>
             <artifactId>dubbo-spring-boot-starter</artifactId>
-            <version>${springboot-dobbo.version}</version>
+            <version>${dubbo.version}</version>
+        </dependency>
+        <!-- Dubbo Zookeeper (Curator5) -->
+        <dependency>
+            <groupId>org.apache.dubbo</groupId>
+            <artifactId>dubbo-zookeeper-curator5-spring-boot-starter</artifactId>
+            <version>${dubbo.version}</version>
         </dependency>
         <!--接口统一api-->
         <dependency>

@@ -14,13 +14,16 @@ jwt:
   #请求头参数
   tokenHead: token
 
-#不需要认证的接口地址
+# 不需要认证的接口地址（含 Thymeleaf 测试页）
 security:
   ignore:
-   get:
-     - /test/image/**
-   post:
-
-   all:
+    get:
+      - /test/image/**
+      - /
+      - /login
+      - /dashboard
+    post:
+      - /sso/login
+    all: []
 
 

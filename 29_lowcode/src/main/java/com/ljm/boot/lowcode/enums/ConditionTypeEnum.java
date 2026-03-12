@@ -2,7 +2,7 @@ package com.ljm.boot.lowcode.enums;
 
 import com.fasterxml.jackson.annotation.JsonValue;
 
-import javax.persistence.AttributeConverter;
+import jakarta.persistence.AttributeConverter;
 
 /**
  * @Author Dominick Li

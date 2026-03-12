@@ -11,13 +11,10 @@ spring:
   config:
     activate:
       on-profile: redis
-  redis:
-    #redis服务器的ip
-    host: 127.0.0.1
-    port: 6379
-    jedis:
-      pool:
-        max-active: 8
+  data:
+    redis:
+      host: 127.0.0.1
+      port: 6379
 
 #-------------  xxl-job配置    ---------------
 ---

@@ -2,14 +2,14 @@ package com.ljm.boot.minio.controller;
 
 import com.ljm.boot.minio.config.MinioConfig;
 import com.ljm.boot.minio.util.MinioUtil;
+import jakarta.annotation.Resource;
+import jakarta.servlet.http.HttpServletResponse;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.util.StringUtils;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 
-import javax.annotation.Resource;
-import javax.servlet.http.HttpServletResponse;
 import java.util.HashMap;
 import java.util.concurrent.TimeUnit;
 
@@ -68,7 +68,7 @@ public class FileController {
      * @param response  相应结果
      */
     @GetMapping("/")
-    public void downLoad(@RequestParam(required = false) String bucketName, String objectName,HttpServletResponse response) {
+    public void downLoad(@RequestParam(required = false) String bucketName, String objectName, HttpServletResponse response) {
         bucketName = StringUtils.hasLength(bucketName) ? bucketName : minioConfig.getDefaultBucketName();
         // 获取文件
         minioUtil.downResponse(bucketName,objectName,response);

@@ -6,7 +6,7 @@
     <parent>
         <groupId>org.springframework.boot</groupId>
         <artifactId>spring-boot-starter-parent</artifactId>
-        <version>2.7.18</version>
+        <version>4.0.3</version>
         <relativePath/>
     </parent>
     <groupId>com.ljm.boot.grpc</groupId>
@@ -21,7 +21,7 @@
     </modules>
 
     <properties>
-        <java.version>1.8</java.version>
+        <java.version>17</java.version>
 
         <!-- grpc依赖-->
         <grpc.version>1.54.0</grpc.version>

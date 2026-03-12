@@ -1,17 +1,15 @@
 package com.ljm.boot.dobbo.provider.service.impl;
 
-import com.alibaba.dubbo.config.annotation.Service;
+import org.apache.dubbo.config.annotation.DubboService;
 import com.ljm.boot.dobbo.pojo.User;
 import com.ljm.boot.dobbo.provider.UserService;
-import org.springframework.stereotype.Component;
 
 import java.util.ArrayList;
 
 /**
  * @Description 服务提供者的功能实现逻辑
  **/
-@Service//注解不是 springframework包的,是dubbo包下的
-@Component
+@DubboService
 public class UserServiceImpl implements UserService {
     private  ArrayList<User> list=new ArrayList<>();
 

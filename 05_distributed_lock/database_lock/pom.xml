@@ -14,7 +14,7 @@
     <description>Demo project for Spring Boot</description>
 
     <properties>
-        <java.version>1.8</java.version>
+        <java.version>17</java.version>
     </properties>
 
     <dependencies>
@@ -37,10 +37,10 @@
             <version>8.0.33</version>
         </dependency>
 
-        <!--增强处理,用于在任务调度的方法切入获取锁请求-->
+        <!--增强处理,用于在任务调度的方法切入获取锁请求（Spring Boot 4 已更名为 aspectj starter）-->
         <dependency>
             <groupId>org.springframework.boot</groupId>
-            <artifactId>spring-boot-starter-aop</artifactId>
+            <artifactId>spring-boot-starter-aspectj</artifactId>
         </dependency>
 
         <dependency>

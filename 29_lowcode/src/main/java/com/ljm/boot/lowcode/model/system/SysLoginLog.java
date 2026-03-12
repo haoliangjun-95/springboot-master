@@ -3,7 +3,7 @@ package com.ljm.boot.lowcode.model.system;
 import com.ljm.boot.lowcode.model.base.BaseModelCIDNoModifyTime;
 import lombok.Data;
 
-import javax.persistence.Entity;
+import jakarta.persistence.Entity;
 
 /**
  * @author Dominick Li
@@ -11,7 +11,7 @@ import javax.persistence.Entity;
  **/
 @Data
 @Entity
-@javax.persistence.Table( name ="sys_loginlog" )
+@jakarta.persistence.Table( name ="sys_loginlog" )
 public class SysLoginLog extends BaseModelCIDNoModifyTime{
 
 

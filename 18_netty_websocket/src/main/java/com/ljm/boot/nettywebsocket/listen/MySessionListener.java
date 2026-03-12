@@ -3,12 +3,12 @@ package com.ljm.boot.nettywebsocket.listen;
 
 import com.ljm.boot.nettywebsocket.netty.TestWebSocketHandler;
 import io.netty.channel.ChannelId;
+import jakarta.servlet.http.HttpSession;
+import jakarta.servlet.http.HttpSessionEvent;
+import jakarta.servlet.http.HttpSessionListener;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import javax.servlet.http.HttpSession;
-import javax.servlet.http.HttpSessionEvent;
-import javax.servlet.http.HttpSessionListener;
 import java.util.HashMap;
 
 /**

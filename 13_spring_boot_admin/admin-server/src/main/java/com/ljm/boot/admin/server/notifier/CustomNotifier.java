@@ -6,6 +6,7 @@ import de.codecentric.boot.admin.server.domain.entities.InstanceRepository;
 import de.codecentric.boot.admin.server.domain.events.InstanceEvent;
 import de.codecentric.boot.admin.server.domain.events.InstanceStatusChangedEvent;
 import de.codecentric.boot.admin.server.notify.AbstractStatusChangeNotifier;
+import java.util.Objects;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -52,8 +53,12 @@ public class CustomNotifier extends AbstractStatusChangeNotifier {
                 String clientServerUrl = instance.getRegistration().getServiceUrl();
                 String statusName = "OFFLINE".equals(status) ? "已经宕机了" : "已经重新上线!";
                 if (sendEmailEnabled || "OFFLINE".equals(status) || "UP".equals(status)) {
-                    emailUtil.sendEmail(subject + "-" + clientName + "-" + status,
-                        repelateMessage(content, statusName, clientName, clientServerUrl));
+                    if (Objects.nonNull(emailUtil)) {
+                        emailUtil.sendEmail(subject + "-" + clientName + "-" + status,
+                            repelateMessage(content, statusName, clientName, clientServerUrl));
+                    } else {
+                        logger.info("clientName={},status={},statusName={}", clientName, status, statusName);
+                    }
                 }
             } else {
                 logger.info("Instance {} ({}) {}", instance.getRegistration().getName(), event.getInstance(),

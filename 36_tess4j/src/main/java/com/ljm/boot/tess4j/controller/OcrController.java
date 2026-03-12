@@ -3,6 +3,7 @@ package com.ljm.boot.tess4j.controller;
 import com.ljm.boot.tess4j.enums.LanguageTypeEnum;
 import com.ljm.boot.tess4j.model.OcrResult;
 import com.ljm.boot.tess4j.server.TesseractServer;
+import jakarta.annotation.Resource;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -10,7 +11,6 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.multipart.MultipartFile;
 
-import javax.annotation.Resource;
 
 /**
  * @Description

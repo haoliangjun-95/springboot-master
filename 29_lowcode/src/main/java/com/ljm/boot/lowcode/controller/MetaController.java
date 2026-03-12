@@ -30,7 +30,7 @@ public class MetaController {
 
     @OperationLog(module = "元数据管理",description = "添加或修改")
     @PostMapping("/")
-    public JsonResult save(@RequestBody @javax.validation.Valid MetaInfo metaInfo) {
+    public JsonResult save(@RequestBody @jakarta.validation.Valid MetaInfo metaInfo) {
         return metaService.save(metaInfo);
     }
 

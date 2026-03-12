@@ -6,6 +6,7 @@ import org.redisson.api.*;
 import org.redisson.config.Config;
 
 import java.time.Duration;
+import org.redisson.config.NameMapper;
 
 /**
  * redis 工具类

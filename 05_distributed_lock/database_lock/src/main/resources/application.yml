@@ -24,5 +24,6 @@ spring:
       ddl-auto: update
     properties:
       hibernate:
-        dialect: org.hibernate.dialect.MySQL8Dialect
+        # Hibernate 7 中 MySQL8Dialect 已由 MySQLDialect 统一替代
+        dialect: org.hibernate.dialect.MySQLDialect
         enable_lazy_load_no_trans: true

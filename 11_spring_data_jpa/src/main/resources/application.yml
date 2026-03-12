@@ -54,7 +54,6 @@ spring:
           batch_size: 50
         #检测批处理开关是否打开
         generate_statistics: false
-        #设置hibernate方言使用mysql的InnoDBD引擎,InnoDBD支持事务
-        dialect: org.hibernate.dialect.MySQL8Dialect
+        dialect: org.hibernate.dialect.MySQLDialect
         #启用懒加载
         enable_lazy_load_no_trans: true

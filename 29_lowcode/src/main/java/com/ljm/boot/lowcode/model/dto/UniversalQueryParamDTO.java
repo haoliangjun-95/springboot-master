@@ -59,7 +59,7 @@ public class UniversalQueryParamDTO {
         /**
          * 查询条件类型
          */
-        @javax.persistence.Convert(converter = ConditionTypeEnum.TypeConverter.class)
+        @jakarta.persistence.Convert(converter = ConditionTypeEnum.TypeConverter.class)
         private ConditionTypeEnum type;
 
         /**

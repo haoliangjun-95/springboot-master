@@ -1,15 +1,16 @@
 package com.ljm.boot.kafka.controller;
 
 import com.ljm.boot.kafka.config.KafkaConfig;
+import jakarta.annotation.Resource;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.kafka.core.KafkaTemplate;
 import org.springframework.kafka.support.SendResult;
-import org.springframework.util.concurrent.ListenableFutureCallback;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RestController;
 
-import javax.annotation.Resource;
+import java.util.concurrent.CompletableFuture;
+
 
 /**
  * @Description
@@ -21,7 +22,7 @@ import javax.annotation.Resource;
 public class KafkaProducerController {
 
     @Resource
-    private KafkaTemplate<String, Object> kafkaTemplate;
+    private KafkaTemplate<String, String> kafkaTemplate;
 
     /**
      * 正常消息发送
@@ -38,15 +39,13 @@ public class KafkaProducerController {
      */
     @GetMapping("/sendCallback/{msg}")
     public String sendCallbackMessage(@PathVariable String msg) {
-        kafkaTemplate.send(KafkaConfig.DEFALUT_TOPIC, msg).addCallback(new ListenableFutureCallback<SendResult<String, Object>>() {
-            @Override
-            public void onFailure(Throwable throwable) {
+        CompletableFuture<SendResult<String, String>> future = kafkaTemplate.send(KafkaConfig.DEFALUT_TOPIC, msg);
+        future.whenComplete((result, throwable) -> {
+            if (throwable != null) {
                 log.error("send msg to kafka error:{}", throwable.getMessage());
-            }
-
-            @Override
-            public void onSuccess(SendResult<String, Object> result) {
-                log.info("send msg to kafka success topic={},partition={}，msg={}", result.getRecordMetadata().topic(), result.getRecordMetadata().partition(),result.getProducerRecord().value());
+            } else if (result != null) {
+                log.info("send msg to kafka success topic={},partition={}，msg={}",
+                        result.getRecordMetadata().topic(), result.getRecordMetadata().partition(), result.getProducerRecord().value());
             }
         });
         return "success";

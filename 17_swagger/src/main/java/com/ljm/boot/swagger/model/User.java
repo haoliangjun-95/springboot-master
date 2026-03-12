@@ -1,21 +1,20 @@
 package com.ljm.boot.swagger.model;
 
-import io.swagger.annotations.ApiModel;
-import io.swagger.annotations.ApiModelProperty;
+import io.swagger.v3.oas.annotations.media.Schema;
 
-@ApiModel("用户类")
+@Schema(description = "用户类")
 public class User {
 
-    @ApiModelProperty("用户唯一id")
+    @Schema(description = "用户唯一id")
     private Integer id;
 
-    @ApiModelProperty("用户名")
+    @Schema(description = "用户名")
     private String username;
 
-    @ApiModelProperty("密码")
+    @Schema(description = "密码")
     private String password;
 
-    @ApiModelProperty("地址")
+    @Schema(description = "地址")
     private String address;
 
     public Integer getId() {

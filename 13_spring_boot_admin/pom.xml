@@ -5,7 +5,7 @@
     <parent>
         <groupId>org.springframework.boot</groupId>
         <artifactId>spring-boot-starter-parent</artifactId>
-        <version>2.7.18</version>
+        <version>4.0.3</version>
         <relativePath/>
     </parent>
     <packaging>pom</packaging>
@@ -20,9 +20,9 @@
         <module>admin-client</module>
     </modules>
 
-    <!-- 统一管理版本号-->
+    <!-- 统一管理版本号：3.x 兼容 Spring Boot 3/4，2.7.x 与 Spring Boot 3+ 条件处理不兼容 -->
     <properties>
-        <de.codecentric.version>2.7.16</de.codecentric.version> <!--监控服务版本-->
+        <de.codecentric.version>4.0.1</de.codecentric.version>
     </properties>
 
     <dependencyManagement>

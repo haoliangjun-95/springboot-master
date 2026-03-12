@@ -6,7 +6,7 @@ import com.ljm.boot.lowcode.model.MetaInfo;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Component;
 
-import javax.persistence.*;
+import jakarta.persistence.*;
 import java.util.List;
 
 /**

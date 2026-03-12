@@ -3,6 +3,7 @@ package com.ljm.boot.shiro.controller;
 import com.ljm.boot.shiro.model.vo.ResponseResult;
 import com.ljm.boot.shiro.model.User;
 import com.ljm.boot.shiro.repository.UserRepository;
+import jakarta.servlet.http.HttpSession;
 import org.apache.shiro.SecurityUtils;
 import org.apache.shiro.authc.AuthenticationException;
 import org.apache.shiro.authc.UsernamePasswordToken;
@@ -15,7 +16,6 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 
-import javax.servlet.http.HttpSession;
 import java.util.List;
 
 /**

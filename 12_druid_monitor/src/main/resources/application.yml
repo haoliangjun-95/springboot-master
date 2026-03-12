@@ -26,17 +26,20 @@ spring:
       validation-query:  SELECT 1
       min-evictable-idle-time-millis: 300000
       time-between-eviction-runs-millis: 60000
-      #监控信息   localhost:${server.port}/druid/login.html
+      #监控信息   localhost:${server.port}/druid
       stat-view-servlet:
+        enabled: true
+        url-pattern: /druid/*
         login-username: admin
         login-password: admin
         #允许哪个机器登录
         allow: 127.0.0.1
-        #sql监控开关
-        enabled: true
+        reset-enable: false
       web-stat-filter:
         #web url监控
         enabled: true
+        url-pattern: /*
+        exclusions: '*.js,*.gif,*.jpg,*.png,*.css,*.ico,/druid/*'
         #session监控
         session-stat-enable: true
       filter:
@@ -54,7 +57,7 @@ spring:
     properties:
       hibernate:
         jdbc:
-        dialect: org.hibernate.dialect.MySQL8Dialect
+        dialect: org.hibernate.dialect.MySQLDialect
         enable_lazy_load_no_trans: true
 
   jackson:

@@ -4,6 +4,13 @@ server:
 swagger:
   enable: true
 
+# SpringDoc 可选配置
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+
 spring:
   mvc:
     pathmatch:

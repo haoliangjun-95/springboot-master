@@ -1,11 +1,10 @@
 package com.ljm.boot.validation.controller;
 
 import com.ljm.boot.validation.model.User;
+import jakarta.validation.Valid;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
-
-import javax.validation.Valid;
 
 /**
  * @Description

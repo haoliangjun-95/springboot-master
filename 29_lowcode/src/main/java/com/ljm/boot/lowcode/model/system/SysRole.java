@@ -2,7 +2,7 @@ package com.ljm.boot.lowcode.model.system;
 
 import lombok.Data;
 
-import javax.persistence.*;
+import jakarta.persistence.*;
 
 /**
  * @author Dominick Li

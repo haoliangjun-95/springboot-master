@@ -8,7 +8,7 @@
     <artifactId>master</artifactId>
     <version>v1.0</version>
     <name>master</name>
-    <description>基于springboot 2.3.0版本集成各种常用中间件的</description>
+    <description>基于springboot 4.0.3版本集成各种常用中间件的</description>
 
     <modules>
         <module>01_helloword</module>

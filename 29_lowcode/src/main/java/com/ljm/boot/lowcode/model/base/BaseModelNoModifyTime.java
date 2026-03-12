@@ -5,7 +5,7 @@ import lombok.Data;
 import org.springframework.data.annotation.CreatedDate;
 import org.springframework.data.jpa.domain.support.AuditingEntityListener;
 
-import javax.persistence.*;
+import jakarta.persistence.*;
 import java.util.Date;
 
 /**
@@ -13,8 +13,6 @@ import java.util.Date;
  * @description 非自增Id基类无修改时间
  **/
 @Data
-//选择继承策略
-@Inheritance(strategy = InheritanceType.TABLE_PER_CLASS)
 @MappedSuperclass
 @EntityListeners(AuditingEntityListener.class)
 public class BaseModelNoModifyTime implements java.io.Serializable {

@@ -34,7 +34,7 @@ public class SimulateTest {
                     }
                 }
                 RestTemplate restTemplate = new RestTemplate();
-                String result = restTemplate.getForObject("http://localhost/deduct_stock", String.class);
+                String result = restTemplate.getForObject("http://localhost:8005/deduct_stock", String.class);
                 if("success".equals(result)){
                     successCount.incrementAndGet();
                 }

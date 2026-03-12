@@ -1,18 +1,22 @@
 package com.ljm.boot.springdatajpa.model;
 
 
+import jakarta.persistence.Column;
+import jakarta.persistence.EntityListeners;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.MappedSuperclass;
 import org.springframework.data.annotation.CreatedBy;
 import org.springframework.data.annotation.CreatedDate;
 import org.springframework.data.annotation.LastModifiedBy;
 import org.springframework.data.annotation.LastModifiedDate;
 import org.springframework.data.jpa.domain.support.AuditingEntityListener;
 
-import javax.persistence.*;
 import java.io.Serializable;
 import java.util.Date;
 
 
-@Inheritance(strategy= InheritanceType.TABLE_PER_CLASS)//选择继承策略
 @MappedSuperclass
 @EntityListeners(AuditingEntityListener.class)
 public class BaseModel implements Serializable {
@@ -20,7 +24,7 @@ public class BaseModel implements Serializable {
     private static final long serialVersionUID = 2863256929817929825L;
 
     @Id
-    @GeneratedValue(strategy=GenerationType.IDENTITY)
+    @GeneratedValue(strategy= GenerationType.IDENTITY)
     private Integer id;
 
     @CreatedDate
