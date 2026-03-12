@@ -29,7 +29,7 @@ public class InitListen implements CommandLineRunner {
             log.info("serverIp={} ,hostName={}", serverIP, hostName);
             InitListen.serverIp = serverIP;
         } catch (Exception e) {
-            e.printStackTrace();
+            log.error("获取本机IP失败", e);
         }
 
     }

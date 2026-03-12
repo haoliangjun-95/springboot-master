@@ -19,8 +19,11 @@ public class ErrorLogUtil {
         SysErrorLogRepository sysErrorLogRepository = SpringUtil.getBean(SysErrorLogRepository.class);
         String className = e.getClass().toString();
         className = className.substring(className.lastIndexOf(".") + 1);
-        StackTraceElement stackTraceElement = e.getStackTrace()[0];
-        SysErrorLog errorLog = new SysErrorLog(className, stackTraceElement.getFileName() + " lineNumber=" + stackTraceElement.getLineNumber(), e.toString(), InitListen.getServerIp());
+        StackTraceElement[] stackTrace = e.getStackTrace();
+        String location = stackTrace.length > 0
+                ? stackTrace[0].getFileName() + " lineNumber=" + stackTrace[0].getLineNumber()
+                : "unknown";
+        SysErrorLog errorLog = new SysErrorLog(className, location, e.toString(), InitListen.getServerIp());
         sysErrorLogRepository.save(errorLog);
     }
 

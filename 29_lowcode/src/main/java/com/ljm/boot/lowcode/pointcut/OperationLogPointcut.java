@@ -34,6 +34,9 @@ public class OperationLogPointcut {
     public void doAfter(JoinPoint joinPoint) {
         String methodName = joinPoint.getSignature().getName();
         Method method = currentMethod(joinPoint, methodName);
+        if (method == null) {
+            return;
+        }
         OperationLog log = method.getAnnotation(OperationLog.class);
         String module = log.module();
         String description = log.description();

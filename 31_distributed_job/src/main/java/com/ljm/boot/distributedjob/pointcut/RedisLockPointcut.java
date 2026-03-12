@@ -36,6 +36,10 @@ public class RedisLockPointcut {
     @Around("redisLockPointCut()")
     public Object doAround(ProceedingJoinPoint proceedingJoinPoint) throws Throwable {
         Method method = currentMethod(proceedingJoinPoint);
+        if (method == null) {
+            log.error("未找到目标方法");
+            return null;
+        }
         //获取到方法的注解对象
         RedisLock redisLock = method.getAnnotation(RedisLock.class);
         //获取锁的名称

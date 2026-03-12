@@ -5,10 +5,11 @@ import io.jsonwebtoken.Clock;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.SignatureAlgorithm;
 import io.jsonwebtoken.impl.DefaultClock;
+import lombok.Data;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.boot.context.properties.ConfigurationProperties;
 import org.springframework.stereotype.Component;
 
-import java.text.SimpleDateFormat;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
@@ -17,35 +18,14 @@ import java.util.function.Function;
 
 @ConfigurationProperties(prefix = "jwt")
 @Component
+@Slf4j
+@Data
 public class JwtTokenUtils {
 
     private String secret;
     private long expire;
     private String tokenHead;
 
-    public String getSecret() {
-        return secret;
-    }
-
-    public void setSecret(String secret) {
-        this.secret = secret;
-    }
-
-    public long getExpire() {
-        return expire;
-    }
-
-    public void setExpire(long expire) {
-        this.expire = expire;
-    }
-
-    public String getTokenHead() {
-        return tokenHead;
-    }
-
-    public void setTokenHead(String tokenHead) {
-        this.tokenHead = tokenHead;
-    }
 
     //jdk8新增的时钟类
     private Clock clock = DefaultClock.INSTANCE;
@@ -82,7 +62,7 @@ public class JwtTokenUtils {
         try {
             return Jwts.parser().setSigningKey(secret).parseClaimsJws(token).getBody();
         } catch (Exception e) {
-            e.printStackTrace();
+            log.error("getTokenClaim error:{}", e.getMessage());
             return null;
         }
     }
@@ -92,6 +72,9 @@ public class JwtTokenUtils {
      */
     public boolean isTokenExpired(String token) {
         final Date expiration = getExpirationDateFromToken(token);
+        if (expiration == null) {
+            return true;
+        }
         return expiration.before(clock.now());
     }
 
@@ -111,6 +94,9 @@ public class JwtTokenUtils {
 
     public <T> T getClaimFromToken(String token, Function<Claims, T> claimsResolver) {
         final Claims claims = getTokenClaim(token);
+        if (claims == null) {
+            return null;
+        }
         return claimsResolver.apply(claims);
     }
 

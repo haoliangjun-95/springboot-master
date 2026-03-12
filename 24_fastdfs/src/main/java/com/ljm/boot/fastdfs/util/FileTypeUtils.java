@@ -67,17 +67,13 @@ public class FileTypeUtils {
      */
     public final static String getImageFileType(File f) {
         if (isImage(f)) {
-            try {
-                ImageInputStream iis = ImageIO.createImageInputStream(f);
+            try (ImageInputStream iis = ImageIO.createImageInputStream(f)) {
                 Iterator<ImageReader> iter = ImageIO.getImageReaders(iis);
                 if (!iter.hasNext()) {
                     return null;
                 }
                 ImageReader reader = iter.next();
-                iis.close();
                 return reader.getFormatName();
-            } catch (IOException e) {
-                return null;
             } catch (Exception e) {
                 return null;
             }
@@ -92,13 +88,9 @@ public class FileTypeUtils {
     public final static String getFileByFile(File file) {
         String filetype = null;
         byte[] b = new byte[50];
-        try {
-            InputStream is = new FileInputStream(file);
+        try (InputStream is = new FileInputStream(file)) {
             is.read(b);
             filetype = getFileTypeByStream(b);
-            is.close();
-        } catch (FileNotFoundException e) {
-            e.printStackTrace();
         } catch (IOException e) {
             e.printStackTrace();
         }

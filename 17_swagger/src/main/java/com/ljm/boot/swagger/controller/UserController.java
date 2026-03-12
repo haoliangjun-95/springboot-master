@@ -16,7 +16,7 @@ import java.util.ArrayList;
 @RequestMapping("/user")
 public class UserController {
 
-    @GetMapping("/")
+    @PostMapping("/")
     @Operation(summary = "分页查询所有用户")
     public HttpResult<ArrayList<User>> getUserById(@RequestBody PageParam pageParam) {
         return HttpResult.successResult(new ArrayList<User>());

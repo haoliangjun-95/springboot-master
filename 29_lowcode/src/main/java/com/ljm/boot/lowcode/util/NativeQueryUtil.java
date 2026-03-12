@@ -45,7 +45,7 @@ public class NativeQueryUtil {
             if (tx != null) {
                 tx.rollback();
             }
-            log.info("executeUpdate sql={} error:{}", sql, e.getMessage());
+            log.error("executeUpdate sql={} error:{}", sql, e.getMessage());
             return false;
         } finally {
             if (em != null) {
@@ -127,8 +127,38 @@ public class NativeQueryUtil {
                 }
             }
             List result = query.getResultList();
-            log.info("getResultList size={}", sql, result.size());
+            log.info("getResultList size={}", result.size());
             return result;
+        } finally {
+            if (em != null) {
+                em.close();
+            }
+        }
+    }
+
+    /**
+     * 执行带参数的DML语句（防SQL注入）
+     */
+    public boolean executeUpdateWithParams(String sql, List<Object> params) {
+        EntityManager em = emf.createEntityManager();
+        EntityTransaction tx = null;
+        try {
+            tx = em.getTransaction();
+            Query query = em.createNativeQuery(sql);
+            for (int i = 0; i < params.size(); i++) {
+                query.setParameter(i + 1, params.get(i));
+            }
+            tx.begin();
+            query.executeUpdate();
+            tx.commit();
+            log.info("executeUpdateWithParams sql={} success", sql);
+            return true;
+        } catch (Exception e) {
+            if (tx != null) {
+                tx.rollback();
+            }
+            log.error("executeUpdateWithParams sql={} error:{}", sql, e.getMessage());
+            return false;
         } finally {
             if (em != null) {
                 em.close();

@@ -1,6 +1,6 @@
 package com.ljm.boot.apilimit.limit;
 
-import com.google.common.util.concurrent.RateLimiter;
+import lombok.extern.slf4j.Slf4j;
 import org.aspectj.lang.ProceedingJoinPoint;
 import org.aspectj.lang.Signature;
 import org.aspectj.lang.annotation.Around;
@@ -19,6 +19,7 @@ import java.util.concurrent.ConcurrentHashMap;
  * @CreateTime 2020/5/2 11:57
  * @description 基于guava包下的RateLimimiter限流  实现每秒令牌数量控制
  **/
+@Slf4j
 @Component
 @Scope
 @Aspect
@@ -47,14 +48,17 @@ public class RedisRateLimitAspect {
             String name = signature.getName();
             String limitKey = getLimitKey(clz, name);
             RRateLimiter rateLimiter = rateLimitMap.get(limitKey);
-            if (rateLimiter.tryAcquire()) {
+            if (rateLimiter == null) {
+                log.warn("未找到限流配置, limitKey={}", limitKey);
+                obj = joinPoint.proceed();
+            } else if (rateLimiter.tryAcquire()) {
                 obj = joinPoint.proceed();
             } else {
                 //拒绝了请求（服务降级）
                 obj = "Redis The system is busy, please visit after a while";
             }
         } catch (Throwable e) {
-            e.printStackTrace();
+            log.error("RedisRateLimitAspect执行异常", e);
         }
         return obj;
     }

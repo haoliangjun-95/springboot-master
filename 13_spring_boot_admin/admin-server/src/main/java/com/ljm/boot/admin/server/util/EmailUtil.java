@@ -28,8 +28,8 @@ public class EmailUtil {
 
     public  void sendEmail(String subject,String message){
         try {
-            if(StringUtils.isEmpty(to)){
-                logger.error("email to is Emtry ... send Email stop");
+            if(!StringUtils.hasText(to)){
+                logger.error("email to is Empty ... send Email stop");
                 return;
             }
             MimeMessage mimeMessage = mailSender.createMimeMessage();
@@ -45,7 +45,7 @@ public class EmailUtil {
             helper.setText(message,true);
             mailSender.send(mimeMessage);
         }catch (Exception e){
-            logger.info("sendEmail error,message={}",e);
+            logger.error("sendEmail error, message={}", e.getMessage(), e);
         }
     }
 

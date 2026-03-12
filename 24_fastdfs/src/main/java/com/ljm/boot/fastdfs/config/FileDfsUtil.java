@@ -38,9 +38,11 @@ public class FileDfsUtil {
      * 上传文件
      */
     public String upload(MultipartFile multipartFile) throws Exception {
-        String originalFilename = multipartFile.getOriginalFilename().
-                substring(multipartFile.getOriginalFilename().
-                        lastIndexOf(".") + 1);
+        String originalName = multipartFile.getOriginalFilename();
+        if (originalName == null) {
+            throw new IllegalArgumentException("文件名不能为空");
+        }
+        String originalFilename = originalName.substring(originalName.lastIndexOf(".") + 1);
         StorePath storePath = null;
         //上传文件是图片并开启了生成缩略图配置
         if (thumbEnabled && FileTypeUtils.isImage(multipartFile.getInputStream())) {
@@ -69,7 +71,7 @@ public class FileDfsUtil {
                 storageClient.deleteFile(storePath.getGroup(), storePath.getPath());
             }
         } catch (Exception e) {
-            LOGGER.info(e.getMessage());
+            LOGGER.error("删除文件失败: {}", e.getMessage(), e);
         }
     }
 

@@ -44,6 +44,9 @@ public class RepeatSubmitAspect {
         long interval = repeatSubmit.interval() > 0 ? repeatSubmit.interval() : 1;
 
         ServletRequestAttributes attributes = (ServletRequestAttributes) RequestContextHolder.getRequestAttributes();
+        if (attributes == null) {
+            return proceedingJoinPoint.proceed();
+        }
         HttpServletRequest request = attributes.getRequest();
         String params = argsToString(proceedingJoinPoint.getArgs());
 
@@ -97,7 +100,7 @@ public class RepeatSubmitAspect {
                     try {
                         params.append(JSONObject.toJSONString(o)).append(" ");
                     } catch (Exception e) {
-                        e.printStackTrace();
+                        log.warn("参数序列化失败", e);
                     }
                 }
             }
@@ -116,13 +119,17 @@ public class RepeatSubmitAspect {
         } else if (Collection.class.isAssignableFrom(clazz)) {
             Collection collection = (Collection) o;
             for (Object value : collection) {
-                return value instanceof MultipartFile;
+                if (value instanceof MultipartFile) {
+                    return true;
+                }
             }
         } else if (Map.class.isAssignableFrom(clazz)) {
             Map map = (Map) o;
             for (Object value : map.entrySet()) {
                 Map.Entry entry = (Map.Entry) value;
-                return entry.getValue() instanceof MultipartFile;
+                if (entry.getValue() instanceof MultipartFile) {
+                    return true;
+                }
             }
         }
         return o instanceof MultipartFile || o instanceof HttpServletRequest || o instanceof HttpServletResponse

@@ -35,7 +35,7 @@ public class OcrController {
             // 对图片进行文字识别
             return tesseractServer.ocrImage(LanguageTypeEnum.getLanguageByType(language), file);
         } catch (Exception e) {
-            log.error("error:{}", e.getMessage());
+            log.error("OCR识别失败, error:{}", e.getMessage(), e);
             return OcrResult.fail(e.getMessage());
         }
     }

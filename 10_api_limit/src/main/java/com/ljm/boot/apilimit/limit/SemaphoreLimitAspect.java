@@ -1,5 +1,6 @@
 package com.ljm.boot.apilimit.limit;
 
+import lombok.extern.slf4j.Slf4j;
 import org.aspectj.lang.ProceedingJoinPoint;
 import org.aspectj.lang.Signature;
 import org.aspectj.lang.annotation.Around;
@@ -18,6 +19,7 @@ import java.util.concurrent.Semaphore;
  * @CreateTime 2020/5/2 11:57
  * @description 基于java concurrent包下的Semaphore实现限流  实现接口同时只能获取令牌的人调用,等接口调用完成才会释放令牌
  **/
+@Slf4j
 @Component
 @Scope
 @Aspect
@@ -45,6 +47,15 @@ public class SemaphoreLimitAspect {
         String name = signature.getName();
         String limitKey = getLimitKey(clz, name);
         Semaphore semaphore = semaphoreMap.get(limitKey);
+        if (semaphore == null) {
+            log.warn("未找到限流配置, limitKey={}", limitKey);
+            try {
+                return joinPoint.proceed();
+            } catch (Throwable e) {
+                log.error("SemaphoreLimitAspect执行异常", e);
+                return null;
+            }
+        }
         //立即获取许可证,非阻塞
         boolean flag = semaphore.tryAcquire();
         Object obj = null;
@@ -57,7 +68,7 @@ public class SemaphoreLimitAspect {
                 obj = "limitKey:"+limitKey+", The system is busy, please visit after a while";
             }
         } catch (Throwable e) {
-            e.printStackTrace();
+            log.error("SemaphoreLimitAspect执行异常", e);
         } finally {
             //拿到许可证后释放通行证
             if (flag) semaphore.release();

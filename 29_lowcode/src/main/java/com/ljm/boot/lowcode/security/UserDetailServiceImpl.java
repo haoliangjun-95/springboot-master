@@ -13,6 +13,6 @@ public class UserDetailServiceImpl implements org.springframework.security.core.
 
     @Override
     public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException {
-       return null;
+       throw new UsernameNotFoundException("用户不存在: " + username);
     }
 }

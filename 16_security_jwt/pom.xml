@@ -48,6 +48,11 @@
             <artifactId>spring-boot-starter-security</artifactId>
         </dependency>
 
+        <dependency>
+            <groupId>org.projectlombok</groupId>
+            <artifactId>lombok</artifactId>
+        </dependency>
+
         <!-- Thymeleaf 测试页面 -->
         <dependency>
             <groupId>org.springframework.boot</groupId>

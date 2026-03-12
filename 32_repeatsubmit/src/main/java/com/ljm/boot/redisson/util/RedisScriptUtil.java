@@ -49,7 +49,7 @@ public class RedisScriptUtil {
             log.error("Error calling repeat_submit lua:{}", throwable.getMessage());
             return Flux.just(false);
         }).reduce((func, data) -> data);
-        boolean flag=result.blockOptional().get();
+        boolean flag = result.blockOptional().orElse(false);
         log.debug("isAllowed submitKey={},ttl={},flag={}",submitKey,expireTime,flag);
         return flag;
     }

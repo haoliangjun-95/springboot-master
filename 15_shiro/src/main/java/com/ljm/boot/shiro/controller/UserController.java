@@ -4,6 +4,7 @@ import com.ljm.boot.shiro.model.vo.ResponseResult;
 import com.ljm.boot.shiro.model.User;
 import com.ljm.boot.shiro.repository.UserRepository;
 import jakarta.servlet.http.HttpSession;
+import lombok.extern.slf4j.Slf4j;
 import org.apache.shiro.SecurityUtils;
 import org.apache.shiro.authc.AuthenticationException;
 import org.apache.shiro.authc.UsernamePasswordToken;
@@ -23,6 +24,7 @@ import java.util.List;
  * @CreateTime 2020/5/15 11:39
  * @description release
  **/
+@Slf4j
 @Controller
 public class UserController {
 
@@ -43,10 +45,10 @@ public class UserController {
             UsernamePasswordToken upt = new UsernamePasswordToken(user.getUsername(), user.getPassword());
             SecurityUtils.getSubject().login(upt);
         } catch (AuthenticationException e) {
-            e.printStackTrace();
+            log.warn("登录认证失败: {}", e.getMessage());
             return new ResponseResult(false, "账号或密码错误！");
         } catch (AuthorizationException e) {
-            e.printStackTrace();
+            log.warn("登录授权失败: {}", e.getMessage());
             return new ResponseResult(false, "没有权限!");
         }
         return new ResponseResult(true, "登录成功!");

@@ -20,7 +20,7 @@ public class KafkaConsumer {
     /**
      * 监听消息
      */
-    @KafkaListener(topics = {KafkaConfig.DEFALUT_TOPIC}, concurrency = "5")
+    @KafkaListener(topics = {KafkaConfig.DEFAULT_TOPIC}, concurrency = "5")
     public void onMessage(ConsumerRecord<String, Object> record) {
         log.info("onMessage msg={}",record.value());
     }
@@ -28,7 +28,7 @@ public class KafkaConsumer {
     /**
      * 同一主题批量消费groupId不能和单次消费的一样
      */
-//    @KafkaListener(topics = {KafkaConfig.DEFALUT_TOPIC}, errorHandler = KafkaConfig.CONSUMER_LISTENER_ERROR_HANDLER_NAME,groupId = "batchGroup")
+//    @KafkaListener(topics = {KafkaConfig.DEFAULT_TOPIC}, errorHandler = KafkaConfig.CONSUMER_LISTENER_ERROR_HANDLER_NAME,groupId = "batchGroup")
 //    public void onBatchMessage(List<ConsumerRecord<String, Object>> records) throws Exception {
 //        log.info("batch size={}", records.size());
 //        for (ConsumerRecord<String, Object> record : records) {

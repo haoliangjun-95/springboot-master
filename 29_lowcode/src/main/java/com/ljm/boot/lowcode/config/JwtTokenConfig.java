@@ -103,7 +103,12 @@ public class JwtTokenConfig {
      * 根据token获取角色
      */
     public String getRoleCodeFromToken(String token) {
-        return getTokenClaim(token).get("role").toString().toLowerCase();
+        Claims claims = getTokenClaim(token);
+        if (claims == null) {
+            return null;
+        }
+        Object role = claims.get("role");
+        return role != null ? role.toString().toLowerCase() : null;
     }
 
     /**
@@ -115,6 +120,9 @@ public class JwtTokenConfig {
 
     public <T> T getClaimFromToken(String token, java.util.function.Function<Claims, T> claimsResolver) {
         final Claims claims = getTokenClaim(token);
+        if (claims == null) {
+            return null;
+        }
         return claimsResolver.apply(claims);
     }
 

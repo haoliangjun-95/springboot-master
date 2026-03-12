@@ -38,6 +38,11 @@
             <version>1.9.4</version>
         </dependency>
 
+        <dependency>
+            <groupId>org.projectlombok</groupId>
+            <artifactId>lombok</artifactId>
+        </dependency>
+
         <!--redisson 存储 -->
         <dependency>
             <groupId>org.redisson</groupId>

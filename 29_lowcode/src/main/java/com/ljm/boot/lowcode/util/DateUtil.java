@@ -1,10 +1,13 @@
 package com.ljm.boot.lowcode.util;
 
+import lombok.extern.slf4j.Slf4j;
+
 import java.text.SimpleDateFormat;
 import java.util.Calendar;
 import java.util.Date;
 import java.util.concurrent.TimeUnit;
 
+@Slf4j
 public class DateUtil {
 
     private DateUtil(){}
@@ -25,7 +28,7 @@ public class DateUtil {
             result = sdf.format(cal.getTime());
             return result;
         } catch (Exception e) {
-            e.printStackTrace();
+            log.error("日期解析失败, dateStr={}", dateStr, e);
             return null;
         }
     }

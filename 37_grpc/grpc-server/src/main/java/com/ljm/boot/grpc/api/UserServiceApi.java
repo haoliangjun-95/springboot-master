@@ -7,10 +7,8 @@ import io.grpc.stub.StreamObserver;
 import net.devh.boot.grpc.server.service.GrpcService;
 import org.springframework.util.StringUtils;
 
-import java.util.Arrays;
 import java.util.List;
 import java.util.UUID;
-import java.util.stream.Collectors;
 
 /**
  * @Description
@@ -42,7 +40,7 @@ public class UserServiceApi extends UserServiceApiGrpc.UserServiceApiImplBase {
         responseObserver.onCompleted();
     }
 
-    List<RUser> userInfoList = Arrays.asList(
+    private final List<RUser> userInfoList = List.of(
         RUser.newBuilder()
             .setId(1).setUsername("admin").setPassword("123456").setEmail("admin@qq.com").setAge(18)
             .build(),
@@ -61,14 +59,14 @@ public class UserServiceApi extends UserServiceApiGrpc.UserServiceApiImplBase {
         builder.setResult(Result.newBuilder().setOk(true));
         List<RUser> findUsers;
 
-        if (StringUtils.isEmpty(request.getUsername())) {
+        if (!StringUtils.hasText(request.getUsername())) {
             findUsers = userInfoList;
         } else {
-            findUsers = userInfoList.stream().filter(user -> user.getUsername().equals(request.getUsername())).collect(Collectors.toList());
+            findUsers = userInfoList.stream().filter(user -> user.getUsername().equals(request.getUsername())).toList();
         }
 
         if (request.getAge() > 0) {
-            findUsers = findUsers.stream().filter(user -> user.getAge() == request.getAge()).collect(Collectors.toList());
+            findUsers = findUsers.stream().filter(user -> user.getAge() == request.getAge()).toList();
         }
 
         long total = findUsers.size(), pages = 0;
@@ -77,7 +75,7 @@ public class UserServiceApi extends UserServiceApiGrpc.UserServiceApiImplBase {
         }
 
         //分页筛选数据
-        findUsers = findUsers.stream().skip((request.getPage().getCurrent() - 1) * request.getPage().getSize()).limit(request.getPage().getSize()).collect(Collectors.toList());
+        findUsers = findUsers.stream().skip((long) (request.getPage().getCurrent() - 1) * request.getPage().getSize()).limit(request.getPage().getSize()).toList();
 
         //通过addAll添加集和
         builder.addAllData(findUsers);

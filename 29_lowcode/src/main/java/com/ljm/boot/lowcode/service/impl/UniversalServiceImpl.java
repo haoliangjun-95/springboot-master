@@ -156,11 +156,17 @@ public class UniversalServiceImpl implements UniversalService {
             title = "修改";
             //修改
             sql.append("update ").append(metaInfo.getTableCode()).append(" set ");
+            List<Object> updateParams = new ArrayList<>();
             for (MetaColumnVO metaColumnVO : universalSaveDTO.getData()) {
-                sql.append(metaColumnVO.getCode()).append("='").append(metaColumnVO.getValue()).append("',");
+                if (!"id".equals(metaColumnVO.getCode())) {
+                    sql.append(metaColumnVO.getCode()).append("=?,");
+                    updateParams.add(metaColumnVO.getValue());
+                }
             }
             sql.deleteCharAt(sql.length() - 1);
-            sql.append(" where id=").append(metaColumnVOOptional.get().getValue());
+            sql.append(" where id=?");
+            updateParams.add(metaColumnVOOptional.get().getValue());
+            nativeQueryUtil.executeUpdateWithParams(sql.toString(), updateParams);
         } else {
             title = "新增";
             //新增
@@ -168,39 +174,41 @@ public class UniversalServiceImpl implements UniversalService {
             if (!metaInfo.isIncrement()) {
                 sql.append("id,");
             }
-            StringBuilder valueSb = new StringBuilder();
+            List<Object> insertParams = new ArrayList<>();
+            StringBuilder placeholders = new StringBuilder();
             for (MetaColumnVO metaColumnVO : universalSaveDTO.getData()) {
                 sql.append(metaColumnVO.getCode()).append(",");
-                valueSb.append("'").append(metaColumnVO.getValue()).append("',");
+                placeholders.append("?,");
+                insertParams.add(metaColumnVO.getValue());
             }
             sql.deleteCharAt(sql.length() - 1);
-            valueSb.deleteCharAt(valueSb.length() - 1);
+            placeholders.deleteCharAt(placeholders.length() - 1);
             sql.append(") values(");
             if (!metaInfo.isIncrement()) {
-                sql.append("'").append(IdWorkerUtil.getId()).append("',");
+                sql.append("?,");
+                insertParams.add(0, IdWorkerUtil.getId());
             }
-            sql.append(valueSb);
+            sql.append(placeholders);
             sql.append(")");
+            nativeQueryUtil.executeUpdateWithParams(sql.toString(), insertParams);
         }
-        boolean flag = nativeQueryUtil.executeUpdate(sql.toString());
-        if (flag) {
-            return JsonResult.successResult(title + "成功");
-        }
-        return JsonResult.failureResult(title + "失败");
+        return JsonResult.successResult(title + "成功");
     }
 
     @Override
     public JsonResult delete(UniversalDeleteDTO universalDeleteDTO) {
         MetaInfo metaInfo = metaInfoRepository.getOne(universalDeleteDTO.getMetaId());
+        List<Object> idList = universalDeleteDTO.getIdList();
         StringBuilder sb = new StringBuilder("delete from ");
         sb.append(metaInfo.getTableCode()).append(" where id in (");
-        for (Object o : universalDeleteDTO.getIdList()) {
-            sb.append(o);
-            sb.append(",");
+        List<Object> params = new ArrayList<>();
+        for (Object o : idList) {
+            sb.append("?,");
+            params.add(o);
         }
         sb.deleteCharAt(sb.length() - 1);
         sb.append(")");
-        boolean flag = nativeQueryUtil.executeUpdate(sb.toString());
+        boolean flag = nativeQueryUtil.executeUpdateWithParams(sb.toString(), params);
         if (flag) {
             return JsonResult.successResult("删除成功");
         }

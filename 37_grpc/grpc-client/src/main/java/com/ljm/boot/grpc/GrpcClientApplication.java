@@ -9,8 +9,8 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
  * @CreateTime 2024/3/21 16:41
  **/
 @SpringBootApplication
-public class GrpcClientApllication {
+public class GrpcClientApplication {
     public static void main(String[] args) {
-        SpringApplication.run(GrpcClientApllication.class, args);
+        SpringApplication.run(GrpcClientApplication.class, args);
     }
 }

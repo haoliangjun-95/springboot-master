@@ -27,7 +27,7 @@ public class RedisLockScheduled {
             //模拟业务处理线程休眠10秒
             Thread.sleep(10000L);
         }catch (Exception e){
-            e.printStackTrace();
+            log.error("insertStatData执行异常", e);
         }
         log.info("-------------每分钟打印一次日志--------------");
     }

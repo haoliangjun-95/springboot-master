@@ -74,9 +74,10 @@ public class TestWebSocketHandler extends SimpleChannelInboundHandler<TextWebSoc
             logger.info("登录的用户id是：{}", userId);
             //第1次登录,需要查询下当前用户是否加入过群,加入过群,则放入对应的群聊里
             List<Integer> groupIds = userGroupRepositor.findGroupIdByUserId(userId);
-            ChannelGroup cGroup = null;
-            //查询用户拥有的组是否已经创建了
-            for (Integer groupId : groupIds) {
+            if (groupIds != null) {
+                ChannelGroup cGroup;
+                //查询用户拥有的组是否已经创建了
+                for (Integer groupId : groupIds) {
                 cGroup = groupMap.get(groupId);
                 //如果群聊管理对象没有创建
                 if (cGroup == null) {
@@ -86,6 +87,7 @@ public class TestWebSocketHandler extends SimpleChannelInboundHandler<TextWebSoc
                 }
                 //把用户放到群聊管理对象里去
                 cGroup.add(ctx.channel());
+                }
             }
             //如果url包含参数，需要处理
             if (uri.contains("?")) {
@@ -101,7 +103,10 @@ public class TestWebSocketHandler extends SimpleChannelInboundHandler<TextWebSoc
             //处理群聊任务
             if ("group".equals(socketMessage.getMessageType())) {
                 //推送群聊信息
-                groupMap.get(socketMessage.getChatId()).writeAndFlush(new TextWebSocketFrame(JSONObject.toJSONString(socketMessage)));
+                ChannelGroup group = groupMap.get(socketMessage.getChatId());
+                if (group != null) {
+                    group.writeAndFlush(new TextWebSocketFrame(JSONObject.toJSONString(socketMessage)));
+                }
             } else {
                 //处理私聊的任务，如果对方也在线,则推送消息
                 ChannelId channelId = userMap.get(socketMessage.getChatId());

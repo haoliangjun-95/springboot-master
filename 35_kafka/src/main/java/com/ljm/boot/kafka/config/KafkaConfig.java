@@ -3,7 +3,6 @@ package com.ljm.boot.kafka.config;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.kafka.clients.admin.AdminClient;
 import org.apache.kafka.clients.admin.NewTopic;
-import org.apache.kafka.clients.consumer.Consumer;
 import org.apache.kafka.clients.producer.ProducerConfig;
 import org.apache.kafka.clients.producer.ProducerRecord;
 import org.apache.kafka.clients.producer.RecordMetadata;
@@ -16,9 +15,7 @@ import org.springframework.kafka.core.DefaultKafkaProducerFactory;
 import org.springframework.kafka.core.KafkaTemplate;
 import org.springframework.kafka.core.ProducerFactory;
 import org.springframework.kafka.listener.ConsumerAwareListenerErrorHandler;
-import org.springframework.kafka.listener.ListenerExecutionFailedException;
 import org.springframework.kafka.support.ProducerListener;
-import org.springframework.messaging.Message;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -33,7 +30,7 @@ import java.util.Properties;
 @Configuration
 public class KafkaConfig {
 
-    public static final String DEFALUT_TOPIC = "autoTopic";
+    public static final String DEFAULT_TOPIC = "autoTopic";
 
     public static final String CONSUMER_LISTENER_ERROR_HANDLER_NAME ="consumerAwareListenerErrorHandler";
 
@@ -55,7 +52,7 @@ public class KafkaConfig {
         kafkaTemplate.setProducerListener(new ProducerListener<String, String>() {
             @Override
             public void onSuccess(ProducerRecord<String, String> producerRecord, RecordMetadata recordMetadata) {
-                log.info("send susscess , data= {}", producerRecord.toString());
+                log.info("send success, data={}", producerRecord.toString());
             }
 
             @Override
@@ -72,12 +69,9 @@ public class KafkaConfig {
      */
     @Bean(CONSUMER_LISTENER_ERROR_HANDLER_NAME)
     public ConsumerAwareListenerErrorHandler consumerAwareListenerErrorHandler() {
-        return new ConsumerAwareListenerErrorHandler() {
-            @Override
-            public Object handleError(Message<?> message, ListenerExecutionFailedException exception, Consumer<?, ?> consumer) {
-                log.error("consumer fail：{}" ,exception.getMessage());
-                return null;
-            }
+        return (message, exception, consumer) -> {
+            log.error("consumer fail: {}", exception.getMessage(), exception);
+            return null;
         };
     }
 
@@ -90,7 +84,7 @@ public class KafkaConfig {
 
     @Bean
     public NewTopic newTopic() {
-        return TopicBuilder.name(DEFALUT_TOPIC)
+        return TopicBuilder.name(DEFAULT_TOPIC)
                 .partitions(1)
                 .replicas(1)
                 .build();

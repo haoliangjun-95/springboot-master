@@ -29,8 +29,8 @@ public class KafkaProducerController {
      */
     @GetMapping("/send/{msg}")
     public String sendMessage(@PathVariable String msg) {
-       log.info("sendMsg=" + msg);
-        kafkaTemplate.send(KafkaConfig.DEFALUT_TOPIC, msg);
+        log.info("sendMsg={}", msg);
+        kafkaTemplate.send(KafkaConfig.DEFAULT_TOPIC, msg);
         return "success";
     }
 
@@ -39,7 +39,7 @@ public class KafkaProducerController {
      */
     @GetMapping("/sendCallback/{msg}")
     public String sendCallbackMessage(@PathVariable String msg) {
-        CompletableFuture<SendResult<String, String>> future = kafkaTemplate.send(KafkaConfig.DEFALUT_TOPIC, msg);
+        CompletableFuture<SendResult<String, String>> future = kafkaTemplate.send(KafkaConfig.DEFAULT_TOPIC, msg);
         future.whenComplete((result, throwable) -> {
             if (throwable != null) {
                 log.error("send msg to kafka error:{}", throwable.getMessage());
