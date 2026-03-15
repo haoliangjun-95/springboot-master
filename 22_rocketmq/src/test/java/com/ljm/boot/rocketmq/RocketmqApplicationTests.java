@@ -2,6 +2,7 @@ package com.ljm.boot.rocketmq;
 
 import com.ljm.boot.rocketmq.model.Orders;
 import com.ljm.boot.rocketmq.repository.OrdersRepository;
+import jakarta.annotation.Resource;
 import org.apache.rocketmq.client.producer.SendCallback;
 import org.apache.rocketmq.client.producer.SendResult;
 import org.apache.rocketmq.client.producer.SendStatus;
@@ -13,7 +14,6 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.messaging.support.MessageBuilder;
 
-import javax.annotation.Resource;
 import java.util.Date;
 
 @SpringBootTest

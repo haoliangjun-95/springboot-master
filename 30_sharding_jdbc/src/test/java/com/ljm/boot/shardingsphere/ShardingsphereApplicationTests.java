@@ -5,11 +5,13 @@ import com.ljm.boot.shardingsphere.repository.UserRepository;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.context.annotation.Import;
 
 import java.util.List;
 
 
 @SpringBootTest
+@Import(TestDataSourceConfig.class)
 class ShardingsphereApplicationTests {
     @Autowired
     private UserRepository userRepository;
