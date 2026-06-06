@@ -2,25 +2,6 @@
 # 简介
 基于springboot框架实现一些常用的功能
 
-# 环境
-## master分支
-环境 | 版本
----- | ----
-JKD |1.8
-Spring Boot | 2.3.0.RELEASE
-
-## springboot/2.7.18分支
-环境 | 版本
----- | ----
-JKD |1.8
-Spring Boot | 2.7.18
-
-## springboot/4.0.3分支
-环境 | 版本
----- | ----
-JKD |17+
-Spring Boot |4.0.3
-
 # 项目描述
 项目 | 描述 
 ---- | --- 
@@ -139,26 +120,45 @@ Spring Boot |4.0.3
 
 # 技术栈
 
-| 技术 | 版本     | 说明 |
-|------|--------|-----|
-| Spring Boot | 2.3.0  | 主框架 |
-| JDK | 1.8+   | 最低运行版本 |
-| Maven | 3.6+   | 构建工具 |
-| MySQL | 8.0    | 关系型数据库 |
-| Redis | 6.0+   | 缓存 / 分布式锁 / Session |
-| MyBatis-Plus | 3.5.2  | ORM 框架 |
-| Druid | -      | 数据库连接池与监控 |
-| Sharding-JDBC | -      | 分库分表中间件 |
-| Apache Shiro | -      | 安全框架 |
-| Spring Security | -      | 安全框架（JWT 模式） |
-| Kafka | -      | 消息队列 |
-| RocketMQ | -      | 消息队列 |
-| Dubbo | -      | RPC 框架 |
-| gRPC | 1.54.0 | RPC 框架（Protobuf 3.22） |
-| Netty | -      | 网络通信框架 |
-| MinIO | -      | 对象存储 |
-| FastDFS | -      | 分布式文件系统 |
-| Docker | -      | 容器化部署 |
+| 技术 | 版本 | 图标徽章 | 说明 |
+|------|------|---------|------|
+| Spring Boot | 2.3.0 | ![](https://img.shields.io/badge/Spring_Boot-2.3.0-6DB33F?logo=springboot&logoColor=white) | 主框架 |
+| JDK | 1.8+ | ![](https://img.shields.io/badge/JDK-1.8+-007396?logo=openjdk&logoColor=white) | 最低运行版本 |
+| Maven | 3.6+ | ![](https://img.shields.io/badge/Maven-3.6+-C71A36?logo=apachemaven&logoColor=white) | 构建工具 |
+| MySQL | 8.0 | ![](https://img.shields.io/badge/MySQL-8.0-4479A1?logo=mysql&logoColor=white) | 关系型数据库 |
+| Redis | 6.0+ | ![](https://img.shields.io/badge/Redis-6.0+-DC382D?logo=redis&logoColor=white) | 缓存 / 分布式锁 / Session |
+| MyBatis-Plus | 3.5.2 | ![](https://img.shields.io/badge/MyBatis--Plus-3.5.2-red) | ORM 框架 |
+| Druid | - | ![](https://img.shields.io/badge/Druid-Monitor-29BEB0?logo=alibabacloud&logoColor=white) | 数据库连接池与监控 |
+| Sharding-JDBC | - | ![](https://img.shields.io/badge/Sharding--JDBC-✓-FECC00) | 分库分表中间件 |
+| Apache Shiro | - | ![](https://img.shields.io/badge/Apache_Shiro-✓-E97450?logo=apache&logoColor=white) | 安全框架 |
+| Spring Security | - | ![](https://img.shields.io/badge/Spring_Security-✓-6DB33F?logo=springsecurity&logoColor=white) | 安全框架（JWT 模式） |
+| Kafka | - | ![](https://img.shields.io/badge/Kafka-✓-231F20?logo=apachekafka&logoColor=white) | 消息队列 |
+| RocketMQ | - | ![](https://img.shields.io/badge/RocketMQ-✓-D77310?logo=apacherocketmq&logoColor=white) | 消息队列 |
+| Dubbo | - | ![](https://img.shields.io/badge/Dubbo-✓-FFA500) | RPC 框架 |
+| gRPC | 1.54.0 | ![](https://img.shields.io/badge/gRPC-1.54.0-244C5A?logo=grpc&logoColor=white) | RPC 框架（Protobuf 3.22） |
+| Netty | - | ![](https://img.shields.io/badge/Netty-✓-1E8CBE) | 网络通信框架 |
+| MinIO | - | ![](https://img.shields.io/badge/MinIO-✓-C72C48?logo=minio&logoColor=white) | 对象存储 |
+| FastDFS | - | ![](https://img.shields.io/badge/FastDFS-✓-008000) | 分布式文件系统 |
+| Docker | - | ![](https://img.shields.io/badge/Docker-✓-2496ED?logo=docker&logoColor=white) | 容器化部署 |
+
+# 分支环境
+## master分支
+环境 | 版本
+---- | ----
+JKD |1.8
+Spring Boot | 2.3.0.RELEASE
+
+## springboot/2.7.18分支
+环境 | 版本
+---- | ----
+JKD |1.8
+Spring Boot | 2.7.18
+
+## springboot/4.0.3分支
+环境 | 版本
+---- | ----
+JKD |17+
+Spring Boot |4.0.3
 
 # 快速开始
 
@@ -254,20 +254,11 @@ springboot-master/
   ↓
 部署 → 06 Docker → 07 发布流程 → 13 Admin 监控
 ```
+# 赞赏
+如果我写的内容对你有帮助，可以赞赏一瓶饮料或一杯咖啡
 
-# 参与贡献
+<img src="assets/wxzsm.png" width="500" />
 
-1. Fork 本仓库
-2. 创建特性分支 (`git checkout -b feature/xxx`)
-3. 提交更改 (`git commit -m 'feat: 添加xxx功能'`)
-4. 推送到分支 (`git push origin feature/xxx`)
-5. 提交 Pull Request
 
-# 许可证
 
-本项目仅供学习交流使用。
-
-# 致谢
-
-每个模块都配有详细的 CSDN 博客教程，点击上方模块表格中的链接即可查看。
 
