@@ -3,11 +3,25 @@
 基于springboot框架实现一些常用的功能
 
 # 环境
+## master分支
 环境 | 版本
 ---- | ----
 JKD |1.8
 Spring Boot | 2.3.0.RELEASE
 
+## springboot/2.7.18分支
+环境 | 版本
+---- | ----
+JKD |1.8
+Spring Boot | 2.7.18
+
+## springboot/4.0.3分支
+环境 | 版本
+---- | ----
+JKD |17+
+Spring Boot |4.0.3
+
+# 项目描述
 项目 | 描述 
 ---- | --- 
 01_helloword| [springboot入门项目,实现了简单的web服务功能](https://blog.csdn.net/ming19951224/article/details/106159309)
