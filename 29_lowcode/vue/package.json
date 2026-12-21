@@ -22,7 +22,7 @@
     "es6-promise": "^4.2.8",
     "jspdf": "^1.5.3",
     "kscreenshot": "^1.2.3",
-    "mammoth": "^1.4.15",
+    "mammoth": "^1.12.3",
     "px2rem-loader": "^0.1.9",
     "sass-resources-loader": "^2.2.3",
     "style-loader": "^3.0.0",
